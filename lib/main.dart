@@ -36,7 +36,8 @@ class _PortalWebViewScreenState extends State<PortalWebViewScreen> {
   bool _isLoading = true;
   bool _hasError = false;
 
-  static const String _portalUrl = 'https://electricl.netlify.app';
+  static const String _portalUrl = 'https://khinchisurendra22-cmyk.github.io/electrical-shine-portal/';
+
 
   @override
   void initState() {
