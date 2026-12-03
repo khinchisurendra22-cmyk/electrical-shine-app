@@ -1,1 +1,17 @@
+workflows:
+  android-apk-build:
+    name: Electrical Shine Android Build
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    environment:
+      flutter: stable
+    scripts:
+      - name: Generate Android platform files
+        script: flutter create --org in.electricalshine --project-name electrical_shine_app .
+      - name: Get Flutter packages
+        script: flutter pub get
+      - name: Build Debug APK
+        script: flutter build apk --debug
+    artifacts:
+      - build/**/outputs/**/*.apk
 
