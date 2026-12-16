@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electrical Shine Institute</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --blue: #1d4ed8;
+      --blue-soft: #dbeafe;
+      --gold: #f59e0b;
+      --gold-light: #fef3c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --green: #16a34a;
+      --red: #dc2626;
+      --purple: #7c3aed;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); }
+
+    header {
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      color: #fff;
+      padding: 13px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand h1 { font-size: 17px; font-weight: 800; }
+
+    .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .tab-btn {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--gold); color: #0f172a; border-color: var(--gold); }
+
+    .student-badge {
+      background: rgba(255,255,255,0.16);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .container { max-width: 1180px; margin: 15px auto; padding: 0 12px 50px; }
+
+    .login-card {
+      max-width: 430px;
+      margin: 26px auto;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+    .login-card h2 { font-size: 17px; color: var(--navy); margin-bottom: 12px; }
+
+    .folders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .folder-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 800;
+    }
+    .folder-card.active { border-color: var(--blue); background: #eff6ff; color: var(--blue); }
+    .folder-card small { display: block; font-weight: 600; color: var(--muted); margin-top: 4px; font-size: 11px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 860px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 { font-size: 15px; color: var(--navy); margin-bottom: 10px; }
+
+    .item-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .item-title { font-size: 13.5px; font-weight: 700; }
+    .item-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-gold { background: var(--gold); color: #0f172a; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+
+    .lbl { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #334155; }
+    .inp, select.inp, textarea.inp {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-bottom: 7px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .opt-btn.selected { background: var(--blue-soft); border-color: var(--blue); color: #1e3a8a; }
+    .opt-btn.correct-ans { background: #dcfce7; border-color: var(--green); color: #14532d; }
+    .opt-btn.wrong-ans { background: #fee2e2; border-color: var(--red); color: #7f1d1d; }
+
+    .timer-pill {
+      background: var(--gold-light);
+      color: #78350f;
+      border: 1px solid #fcd34d;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 5px;
+      max-height: 210px;
+      overflow-y: auto;
+      margin-top: 8px;
+    }
+    .p-btn {
+      padding: 6px 0;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .p-btn.done { background: #dcfce7; border-color: var(--green); color: #14532d; }
+    .p-btn.cur { outline: 2.5px solid var(--blue); }
+
+    .qr-box {
+      text-align: center;
+      padding: 14px;
+      border: 1.5px dashed var(--blue);
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+    .qr-box img { max-width: 190px; width: 100%; height: auto; border-radius: 8px; margin: 8px auto; display: block; }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 100;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 440px;
+      width: 100%;
+      padding: 18px;
+    }
+
+    .hidden { display: none; }
+    .msg {
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      background: #dcfce7;
+      color: #166534;
+      display: none;
+    }
+    .msg.show { display: block; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <h1>Electrical Shine Institute</h1>
+    </div>
+    <div class="nav-tabs">
+      <button type="button" class="tab-btn active" id="tabStudy" onclick="switchTab('study')">Notes & Test Series</button>
+      <button type="button" class="tab-btn" id="tabLive" onclick="switchTab('live')">Live Class</button>
+      <button type="button" class="tab-btn hidden" id="tabAdmin" onclick="switchTab('admin')">Admin Panel</button>
+      <span class="student-badge hidden" id="studentBadge"></span>
+      <button type="button" class="tab-btn hidden" id="btnSwitchUser" onclick="logoutStudent()">Change User</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div id="toastMsg" class="msg"></div>
+
+    <!-- DIRECT STUDENT LOGIN (NO PASSWORD) -->
+    <div id="viewLogin" class="login-card">
+      <h2>Student Login</h2>
+      <label class="lbl">Student Name</label>
+      <input type="text" id="loginName" class="inp" placeholder="Student Name" />
+
+      <label class="lbl">Mobile Number</label>
+      <input type="tel" id="loginPhone" class="inp" placeholder="Mobile Number" />
+
+      <label class="lbl">Exam Folder</label>
+      <select id="loginExam" class="inp">
+        <option value="AE">AE</option>
+        <option value="JE">JE</option>
+        <option value="PSU">PSU</option>
+        <option value="GATE">GATE</option>
+        <option value="ESE">ESE</option>
+      </select>
+
+      <button type="button" class="btn btn-blue" style="width:100%;padding:10px;" onclick="directStudentLogin()">Enter</button>
+    </div>
+
+    <!-- TAB 1: FOLDERS (AE / JE / PSU / GATE / ESE) -->
+    <div id="viewStudy" class="hidden">
+      <div class="folders-grid" id="folderBar"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 id="notesHeading">Notes</h2>
+          <div id="notesList"></div>
+        </div>
+
+        <div class="card">
+          <h2 id="testsHeading">Test Series</h2>
+          <div id="testsList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: BUILT-IN CBT EXAM RUNNER -->
+    <div id="viewExam" class="hidden">
+      <div class="grid-2">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <div>
+              <h2 id="cbtTitle" style="margin-bottom:2px;">CBT Mock Test</h2>
+              <span id="cbtStepLabel" style="font-size:12px;color:var(--muted);font-weight:700;">Question 1 of 0</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="timer-pill" id="cbtClock">120:00</span>
+              <button type="button" class="btn btn-outline" onclick="exitCbtExam()">← Exit</button>
+              <button type="button" class="btn btn-green" id="btnSubmitCbt" onclick="submitCbtExam()">Submit Test</button>
+            </div>
+          </div>
+
+          <div id="cbtQuestionBox" style="border:1px solid var(--border);border-radius:10px;padding:12px;background:#f8fafc;"></div>
+
+          <div style="display:flex;justify-content:space-between;margin-top:10px;">
+            <button type="button" class="btn btn-outline" onclick="stepCbt(-1)">← Previous</button>
+            <button type="button" class="btn btn-blue" onclick="stepCbt(1)">Save & Next →</button>
+          </div>
+
+          <div id="cbtResultBox" class="hidden" style="margin-top:14px;padding:13px;border-radius:10px;background:#eff6ff;border:1px solid #93c5fd;"></div>
+        </div>
+
+        <div class="card">
+          <h2>Question Palette</h2>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:6px;">Green = Attempted | Blue Border = Current</p>
+          <div class="palette" id="cbtPalette"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: LIVE CLASS -->
+    <div id="viewLive" class="hidden">
+      <div class="card">
+        <h2 id="liveTitle">Live Class</h2>
+        <p id="liveInfo" style="font-size:13px;color:var(--muted);margin-bottom:12px;"></p>
+        <div id="liveFrameWrap" style="margin-bottom:12px;"></div>
+        <a id="liveExternalBtn" href="#" target="_blank" rel="noopener" class="btn btn-red">Open Live Class</a>
+      </div>
+    </div>
+
+    <!-- TAB 4: ADMIN PANEL (HIDDEN FROM STUDENTS; OPEN VIA #admin) -->
+    <div id="viewAdmin" class="hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h2>1. Add Notes / External Test</h2>
+          <label class="lbl">Folder</label>
+          <select id="admFolder" class="inp">
+            <option value="AE">AE</option>
+            <option value="JE">JE</option>
+            <option value="PSU">PSU</option>
+            <option value="GATE">GATE</option>
+            <option value="ESE">ESE</option>
+          </select>
+
+          <label class="lbl">Category</label>
+          <select id="admType" class="inp">
+            <option value="notes">Notes</option>
+            <option value="tests">Test Series</option>
+          </select>
+
+          <label class="lbl">Title</label>
+          <input type="text" id="admTitle" class="inp" placeholder="Title" />
+
+          <label class="lbl">URL / Link</label>
+          <input type="text" id="admUrl" class="inp" placeholder="https://..." />
+
+          <label class="lbl">Price (₹ — 0 for Free)</label>
+          <input type="number" id="admPrice" class="inp" value="0" min="0" />
+
+          <button type="button" class="btn btn-green" onclick="addSimpleItem()">Save Item</button>
+        </div>
+
+        <div class="card">
+          <h2>2. Upload PDF / JSON → Live CBT Test</h2>
+          <label class="lbl">Target Folder</label>
+          <select id="pdfTargetFolder" class="inp">
+            <option value="JE">JE</option>
+            <option value="AE">AE</option>
+            <option value="PSU">PSU</option>
+            <option value="GATE">GATE</option>
+            <option value="ESE">ESE</option>
+          </select>
+
+          <label class="lbl">Upload File (.pdf or .json)</label>
+          <input type="file" id="admFileUpload" accept="application/pdf,.json" class="inp" onchange="handleAdminFile(event)" />
+
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+            <div>
+              <label class="lbl">Test Title</label>
+              <input type="text" id="pdfTestTitle" class="inp" value="CBT Mock Test" />
+            </div>
+            <div>
+              <label class="lbl">Mins</label>
+              <input type="number" id="pdfTestMins" class="inp" value="120" min="1" />
+            </div>
+            <div>
+              <label class="lbl">Price (₹)</label>
+              <input type="number" id="pdfTestPrice" class="inp" value="0" min="0" />
+            </div>
+          </div>
+
+          <textarea id="pdfRawBox" rows="4" class="inp" placeholder="Q1... (A)... (B)... (C)... (D)... Ans: A"></textarea>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-purple" onclick="publishParsedCbtTest()">Publish CBT Test (<span id="draftQBadge">0</span> Qs)</button>
+            <button type="button" class="btn btn-outline" onclick="reparseTextarea()">Parse Text</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>3. Live Class & UPI</h2>
+          <label class="lbl">Live Class Title</label>
+          <input type="text" id="admLiveTitle" class="inp" />
+
+          <label class="lbl">Live Class Info</label>
+          <input type="text" id="admLiveInfo" class="inp" />
+
+          <label class="lbl">Live Class URL</label>
+          <input type="text" id="admLiveUrl" class="inp" />
+
+          <label class="lbl">UPI ID</label>
+          <input type="text" id="admUpiId" class="inp" />
+
+          <label class="lbl">UPI QR Image URL</label>
+          <input type="text" id="admQrUrl" class="inp" placeholder="https://...qr.png" />
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-blue" onclick="saveSettings()">Save Settings</button>
+            <button type="button" class="btn btn-outline" onclick="hideAdminPanel()">Hide Admin</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>4. Backup / Restore & Items (<span id="admFolderTag">JE</span>)</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <button type="button" class="btn btn-gold" onclick="downloadBackupJson()">Download Backup</button>
+            <label class="btn btn-outline" style="cursor:pointer;">
+              Restore Backup <input type="file" accept=".json" style="display:none;" onchange="restoreBackupJson(event)" />
+            </label>
+          </div>
+          <div id="admItemsList" style="max-height:240px;overflow-y:auto;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPI PAYMENT MODAL -->
+  <div class="modal" id="upiModal">
+    <div class="modal-box">
+      <h2 style="margin-bottom:8px;color:var(--navy);">UPI Payment</h2>
+      <p id="payItemName" style="font-size:13.5px;font-weight:700;margin-bottom:4px;"></p>
+      <p id="payAmountText" style="font-size:13px;color:var(--green);font-weight:800;margin-bottom:10px;"></p>
+
+      <div class="qr-box">
+        <div style="font-size:12px;font-weight:700;">UPI ID:</div>
+        <div id="payUpiDisplay" style="font-size:14px;font-weight:800;color:var(--blue);margin:4px 0;"></div>
+        <img id="payQrImg" src="" alt="UPI QR Scanner" style="display:none;" />
+        <a id="payIntentLink" href="#" class="btn btn-gold" style="margin-top:8px;">Pay via UPI</a>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-top:14px;">
+        <button type="button" class="btn btn-outline" onclick="closePayModal()">Close</button>
+        <button type="button" class="btn btn-green" onclick="confirmPaidAccess()">Paid — Open</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    const DB_KEY = 'esi_shine_portal_v2';
+    const STUDENT_KEY = 'esi_shine_user_v2';
+    const FOLDERS = ['AE', 'JE', 'PSU', 'GATE', 'ESE'];
+
+    const SAMPLE_TEST_QS = [
+      {
+        sec: 'Technical',
+        q: 'Ek 4-pole, 50 Hz, 3-phase induction motor 1440 rpm par chal rahi hai. Rotor induced EMF frequency kitni hogi?',
+        opts: ['2 Hz', '50 Hz', '4 Hz', '2.5 Hz'],
+        ans: 0,
+        exp: 'Ns = 120×50/4 = 1500 rpm. Slip s = (1500 - 1440)/1500 = 0.04. Rotor frequency fr = s×f = 2 Hz.'
+      },
+      {
+        sec: 'Technical',
+        q: 'Transformer mein Open-Circuit test aur Short-Circuit test kramashah kya maapte hain?',
+        opts: ['Core loss aur Full-load copper loss', 'Copper loss aur Core loss', 'Mechanical loss aur Stray loss', 'Dielectric loss aur Frequency'],
+        ans: 0,
+        exp: 'OC test core loss aur SC test full-load copper loss maapta hai.'
+      },
+      {
+        sec: 'Technical',
+        q: 'Series RLC circuit mein resonance par power factor kya hota hai?',
+        opts: ['Unity (1.0)', 'Zero lagging', 'Zero leading', '0.5 lagging'],
+        ans: 0,
+        exp: 'Resonance par X_L = X_C hone se net reactance zero hota hai.'
+      }
+    ];
+
+    const DEFAULT_DATA = {
+      activeFolder: 'JE',
+      upiId: 'sknitukhinchi@ibl',
+      qrUrl: '',
+      live: {
+        title: 'Electrical Shine Institute — Live Class',
+        info: 'Live Class Session',
+        url: 'https://youtube.com/@electricalshineinstitue'
+      },
+      folders: {
+        AE: {
+          notes: [{ id: 'ae-n1', title: 'AE Notes', url: '#notes-ae', price: 0 }],
+          tests: [{ id: 'ae-t1', title: 'AE CBT Test 01', mins: 60, price: 0, questions: SAMPLE_TEST_QS }]
+        },
+        JE: {
+          notes: [{ id: 'je-n1', title: 'JE Notes', url: '#notes-je', price: 0 }],
+          tests: [{ id: 'je-t1', title: 'JE CBT Test 01', mins: 120, price: 0, questions: SAMPLE_TEST_QS }]
+        },
+        PSU: {
+          notes: [{ id: 'psu-n1', title: 'PSU Notes', url: '#notes-psu', price: 0 }],
+          tests: [{ id: 'psu-t1', title: 'PSU CBT Test 01', mins: 90, price: 99, questions: SAMPLE_TEST_QS }]
+        },
+        GATE: {
+          notes: [{ id: 'gate-n1', title: 'GATE Notes', url: '#notes-gate', price: 0 }],
+          tests: [{ id: 'gate-t1', title: 'GATE CBT Test 01', mins: 180, price: 149, questions: SAMPLE_TEST_QS }]
+        },
+        ESE: {
+          notes: [{ id: 'ese-n1', title: 'ESE Notes', url: '#notes-ese', price: 0 }],
+          tests: [{ id: 'ese-t1', title: 'ESE CBT Test 01', mins: 120, price: 149, questions: SAMPLE_TEST_QS }]
+        }
+      }
+    };
+
+    let appData = structuredClone(DEFAULT_DATA);
+    let currentStudent = null;
+    let adminVisible = false;
+    let pendingItem = null;
+    let draftParsedQuestions = [];
+
+    let activeExam = null;
+    let cbtIdx = 0;
+    let cbtAns = {};
+    let cbtSubmitted = false;
+    let cbtSecs = 7200;
+    let cbtTimer = null;
+
+    function openAdminFromHash() {
+      if (window.location.hash === '#admin') {
+        adminVisible = true;
+        document.getElementById('tabAdmin').classList.remove('hidden');
+        switchTab('admin');
+      }
+    }
+
+    function loadApp() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        if (raw) appData = Object.assign(structuredClone(DEFAULT_DATA), JSON.parse(raw));
+        const stuRaw = localStorage.getItem(STUDENT_KEY);
+        if (stuRaw) currentStudent = JSON.parse(stuRaw);
+      } catch (e) {}
+
+      syncStudentHeader();
+      renderAll();
+
+      if (window.location.hash === '#admin') {
+        openAdminFromHash();
+      } else if (currentStudent) {
+        switchTab('study');
+      } else {
+        showLoginScreen();
+      }
+    }
+
+    window.addEventListener('hashchange', openAdminFromHash);
+
+    function saveApp() {
+      localStorage.setItem(DB_KEY, JSON.stringify(appData));
+    }
+
+    function directStudentLogin() {
+      const name = document.getElementById('loginName').value.trim() || 'Student';
+      const phone = document.getElementById('loginPhone').value.trim();
+      const exam = document.getElementById('loginExam').value || 'JE';
+
+      currentStudent = { name, phone, exam };
+      localStorage.setItem(STUDENT_KEY, JSON.stringify(currentStudent));
+      appData.activeFolder = exam;
+      saveApp();
+
+      syncStudentHeader();
+      renderAll();
+      switchTab('study');
+      toast(`${name} • ${exam}`);
+    }
+
+    function logoutStudent() {
+      currentStudent = null;
+      localStorage.removeItem(STUDENT_KEY);
+      adminVisible = false;
+      document.getElementById('tabAdmin').classList.add('hidden');
+      syncStudentHeader();
+      showLoginScreen();
+    }
+
+    function showLoginScreen() {
+      document.getElementById('viewLogin').classList.remove('hidden');
+      document.getElementById('viewStudy').classList.add('hidden');
+      document.getElementById('viewLive').classList.add('hidden');
+      document.getElementById('viewExam').classList.add('hidden');
+      document.getElementById('viewAdmin').classList.add('hidden');
+    }
+
+    function syncStudentHeader() {
+      const badge = document.getElementById('studentBadge');
+      const swBtn = document.getElementById('btnSwitchUser');
+      if (currentStudent) {
+        badge.textContent = `${currentStudent.name} • ${currentStudent.exam}`;
+        badge.classList.remove('hidden');
+        swBtn.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+        swBtn.classList.add('hidden');
+      }
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toastMsg');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function hideAdminPanel() {
+      adminVisible = false;
+      if (window.location.hash === '#admin') {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      document.getElementById('tabAdmin').classList.add('hidden');
+      switchTab('study');
+    }
+
+    function switchTab(tab) {
+      document.getElementById('viewLogin').classList.add('hidden');
+      document.getElementById('viewStudy').classList.toggle('hidden', tab !== 'study');
+      document.getElementById('viewLive').classList.toggle('hidden', tab !== 'live');
+      document.getElementById('viewExam').classList.toggle('hidden', tab !== 'exam');
+      document.getElementById('viewAdmin').classList.toggle('hidden', tab !== 'admin' || !adminVisible);
+
+      document.getElementById('tabStudy').classList.toggle('active', tab === 'study');
+      document.getElementById('tabLive').classList.toggle('active', tab === 'live');
+      document.getElementById('tabAdmin').classList.toggle('active', tab === 'admin');
+    }
+
+    function selectFolder(f) {
+      appData.activeFolder = f;
+      saveApp();
+      renderAll();
+    }
+
+    function triggerItem(item) {
+      if (!item.price || Number(item.price) <= 0) {
+        launchItemDirectly(item);
+        return;
+      }
+      pendingItem = item;
+      document.getElementById('payItemName').textContent = item.title;
+      document.getElementById('payAmountText').textContent = 'Amount: ₹' + item.price;
+      document.getElementById('payUpiDisplay').textContent = appData.upiId;
+
+      const qrImg = document.getElementById('payQrImg');
+      if (appData.qrUrl) {
+        qrImg.src = appData.qrUrl;
+        qrImg.style.display = 'block';
+      } else {
+        qrImg.style.display = 'none';
+      }
+
+      document.getElementById('payIntentLink').href =
+        `upi://pay?pa=${encodeURIComponent(appData.upiId)}&pn=${encodeURIComponent('Electrical Shine Institute')}&am=${encodeURIComponent(item.price)}&cu=INR`;
+      document.getElementById('upiModal').classList.add('open');
+    }
+
+    function closePayModal() {
+      document.getElementById('upiModal').classList.remove('open');
+      pendingItem = null;
+    }
+
+    function confirmPaidAccess() {
+      const it = pendingItem;
+      closePayModal();
+      if (it) launchItemDirectly(it);
+    }
+
+    function launchItemDirectly(item) {
+      if (Array.isArray(item.questions) && item.questions.length > 0) {
+        startCbtExam(item);
+      } else if (item.url && item.url.startsWith('http')) {
+        window.open(item.url, '_blank', 'noopener');
+      } else {
+        toast('Opened: ' + item.title);
+      }
+    }
+
+    function startCbtExam(testObj) {
+      activeExam = testObj;
+      cbtIdx = 0;
+      cbtAns = {};
+      cbtSubmitted = false;
+      document.getElementById('btnSubmitCbt').disabled = false;
+      document.getElementById('cbtResultBox').classList.add('hidden');
+      document.getElementById('cbtTitle').textContent = testObj.title;
+
+      cbtSecs = (Number(testObj.mins) || 120) * 60;
+      clearInterval(cbtTimer);
+      updateCbtClock();
+      cbtTimer = setInterval(() => {
+        cbtSecs = Math.max(0, cbtSecs - 1);
+        updateCbtClock();
+        if (cbtSecs === 0) {
+          clearInterval(cbtTimer);
+          submitCbtExam();
+        }
+      }, 1000);
+
+      switchTab('exam');
+      renderCbtScreen();
+    }
+
+    function exitCbtExam() {
+      clearInterval(cbtTimer);
+      activeExam = null;
+      switchTab('study');
+    }
+
+    function updateCbtClock() {
+      const m = String(Math.floor(cbtSecs / 60)).padStart(2, '0');
+      const s = String(cbtSecs % 60).padStart(2, '0');
+      document.getElementById('cbtClock').textContent = `${m}:${s}`;
+    }
+
+    function renderCbtScreen() {
+      if (!activeExam) return;
+      const qs = activeExam.questions;
+      const q = qs[cbtIdx];
+      document.getElementById('cbtStepLabel').textContent = `Question ${cbtIdx + 1} of ${qs.length}`;
+      const picked = cbtAns[cbtIdx];
+
+      const optsHtml = q.opts.map((o, i) => {
+        let cls = 'opt-btn';
+        if (!cbtSubmitted && picked === i) cls += ' selected';
+        if (cbtSubmitted) {
+          if (i === q.ans) cls += ' correct-ans';
+          else if (picked === i && i !== q.ans) cls += ' wrong-ans';
+        }
+        return `<button type="button" class="${cls}" ${cbtSubmitted ? 'disabled' : ''} onclick="pickCbtOpt(${i})">${String.fromCharCode(65 + i)}. ${o}</button>`;
+      }).join('');
+
+      const expHtml = cbtSubmitted
+        ? `<div style="margin-top:8px;padding:9px;border-radius:8px;background:#fef3c7;color:#78350f;font-size:12px;"><strong>Explanation:</strong> ${q.exp || ''}</div>`
+        : '';
+
+      document.getElementById('cbtQuestionBox').innerHTML = `
+        <div style="font-size:11.5px;font-weight:800;color:var(--blue);margin-bottom:5px;">${q.sec || 'General'}</div>
+        <div style="font-size:14px;font-weight:700;margin-bottom:10px;">Q${cbtIdx + 1}. ${q.q}</div>
+        ${optsHtml}
+        ${expHtml}
+      `;
+
+      document.getElementById('cbtPalette').innerHTML = qs.map((_, i) => `
+        <button type="button" class="p-btn ${cbtAns[i] !== undefined ? 'done' : ''} ${i === cbtIdx ? 'cur' : ''}" onclick="cbtIdx=${i};renderCbtScreen()">${i + 1}</button>
+      `).join('');
+    }
+
+    function pickCbtOpt(i) {
+      if (cbtSubmitted) return;
+      cbtAns[cbtIdx] = i;
+      renderCbtScreen();
+    }
+
+    function stepCbt(delta) {
+      if (!activeExam) return;
+      cbtIdx = Math.min(activeExam.questions.length - 1, Math.max(0, cbtIdx + delta));
+      renderCbtScreen();
+    }
+
+    function submitCbtExam() {
+      if (!activeExam) return;
+      clearInterval(cbtTimer);
+      cbtSubmitted = true;
+      document.getElementById('btnSubmitCbt').disabled = true;
+
+      let right = 0, wrong = 0, skip = 0;
+      activeExam.questions.forEach((q, i) => {
+        if (cbtAns[i] === undefined) skip++;
+        else if (cbtAns[i] === q.ans) right++;
+        else wrong++;
+      });
+
+      const score = (right * 1) - (wrong * (1 / 3));
+      const box = document.getElementById('cbtResultBox');
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <h3 style="color:var(--navy);margin-bottom:5px;">Scorecard</h3>
+        <p style="font-size:13.5px;font-weight:700;">
+          Net Score: <span style="color:var(--blue);">${score.toFixed(2)}</span> &nbsp;|&nbsp;
+          Correct: <span style="color:var(--green);">${right}</span> &nbsp;|&nbsp;
+          Wrong: <span style="color:var(--red);">${wrong}</span> &nbsp;|&nbsp;
+          Skipped: ${skip}
+        </p>
+      `;
+      renderCbtScreen();
+    }
+
+    function addSimpleItem() {
+      const f = document.getElementById('admFolder').value;
+      const type = document.getElementById('admType').value;
+      const title = document.getElementById('admTitle').value.trim();
+      const url = document.getElementById('admUrl').value.trim() || '#';
+      const price = Math.max(0, Number(document.getElementById('admPrice').value) || 0);
+
+      if (!title) return alert('Title likhein');
+      appData.folders[f][type].push({ id: Date.now().toString(), title, url, price });
+      document.getElementById('admTitle').value = '';
+      document.getElementById('admUrl').value = '';
+      saveApp();
+      renderAll();
+      toast('Saved');
+    }
+
+    async function handleAdminFile(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+
+      if (file.name.toLowerCase().endsWith('.json')) {
+        const txt = await file.text();
+        const arr = JSON.parse(txt);
+        if (Array.isArray(arr)) {
+          draftParsedQuestions = arr;
+          document.getElementById('draftQBadge').textContent = String(arr.length);
+          document.getElementById('pdfRawBox').value = JSON.stringify(arr.slice(0, 3), null, 2);
+          toast(`${arr.length} Qs loaded`);
+        }
+        return;
+      }
+
+      if (window.pdfjsLib) {
+        toast('Parsing PDF...');
+        const buf = await file.arrayBuffer();
+        const doc = await pdfjsLib.getDocument({ data: buf }).promise;
+        let full = '';
+        for (let p = 1; p <= doc.numPages; p++) {
+          const page = await doc.getPage(p);
+          const content = await page.getTextContent();
+          full += '\n' + content.items.map(it => it.str).join(' ');
+        }
+        document.getElementById('pdfRawBox').value = full.trim();
+        reparseTextarea();
+      }
+    }
+
+    function reparseTextarea() {
+      const raw = document.getElementById('pdfRawBox').value.trim();
+      if (!raw) return;
+      if (raw.startsWith('[')) {
+        try {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) {
+            draftParsedQuestions = arr;
+            document.getElementById('draftQBadge').textContent = String(arr.length);
+            toast(`${arr.length} Qs ready`);
+            return;
+          }
+        } catch (e) {}
+      }
+
+      const chunks = raw.split(/(?=(?:^|\n)\s*(?:Q\s*\d+[\).\s:]|\d+[\).\s]+))/i).map(c => c.trim()).filter(Boolean);
+      const list = [];
+      for (const blk of chunks) {
+        const ansM = blk.match(/(?:Ans|Answer|Correct)\s*[:\-]?\s*\(?([A-Da-d1-4])\)?/i);
+        let ans = 0;
+        if (ansM) {
+          const v = ansM[1].toUpperCase();
+          ans = (v === 'B' || v === '2') ? 1 : (v === 'C' || v === '3') ? 2 : (v === 'D' || v === '4') ? 3 : 0;
+        }
+        const optM = [...blk.matchAll(/(?:^|\s|\()(?:\(?([A-Da-d])[\)\.]\s+)([\s\S]*?)(?=(?:\s+\(?[A-Da-d][\)\.]\s+)|(?:\n?\s*(?:Ans|Answer|Correct)\b)|$)/g)];
+        if (optM.length >= 2) {
+          const q = blk.slice(0, optM[0].index).replace(/^(?:Q\s*\d+[\).\s:]*|\d+[\).\s]+)/i, '').replace(/\s+/g, ' ').trim();
+          const opts = [0, 1, 2, 3].map(i => optM[i] ? optM[i][2].replace(/(?:Ans|Answer|Correct)\s*[:\-]?\s*\(?[A-Da-d1-4]\)?.*$/i, '').replace(/\s+/g, ' ').trim() : `Option ${String.fromCharCode(65 + i)}`);
+          if (q) list.push({ sec: 'CBT Exam', q, opts, ans, exp: `Correct Option: ${String.fromCharCode(65 + ans)}` });
+        }
+      }
+      draftParsedQuestions = list;
+      document.getElementById('draftQBadge').textContent = String(list.length);
+      toast(`${list.length} Qs parsed`);
+    }
+
+    function publishParsedCbtTest() {
+      if (!draftParsedQuestions.length) return alert('Parse questions first');
+      const f = document.getElementById('pdfTargetFolder').value;
+      const title = document.getElementById('pdfTestTitle').value.trim() || `${f} CBT Test`;
+      const mins = Math.max(1, Number(document.getElementById('pdfTestMins').value) || 120);
+      const price = Math.max(0, Number(document.getElementById('pdfTestPrice').value) || 0);
+
+      appData.folders[f].tests.push({
+        id: 'cbt-' + Date.now(),
+        title,
+        mins,
+        price,
+        questions: draftParsedQuestions
+      });
+
+      draftParsedQuestions = [];
+      document.getElementById('draftQBadge').textContent = '0';
+      document.getElementById('pdfRawBox').value = '';
+      appData.activeFolder = f;
+      saveApp();
+      renderAll();
+      toast('Published');
+    }
+
+    function deleteItem(folderName, type, id) {
+      appData.folders[folderName][type] = appData.folders[folderName][type].filter(x => x.id !== id);
+      saveApp();
+      renderAll();
+      toast('Deleted');
+    }
+
+    function saveSettings() {
+      appData.live.title = document.getElementById('admLiveTitle').value.trim() || 'Electrical Shine Institute — Live Class';
+      appData.live.info = document.getElementById('admLiveInfo').value.trim();
+      appData.live.url = document.getElementById('admLiveUrl').value.trim();
+      appData.upiId = document.getElementById('admUpiId').value.trim() || 'sknitukhinchi@ibl';
+      appData.qrUrl = document.getElementById('admQrUrl').value.trim();
+      saveApp();
+      renderAll();
+      toast('Saved');
+    }
+
+    function downloadBackupJson() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'esi_backup.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function restoreBackupJson(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const parsed = JSON.parse(await file.text());
+      if (parsed && parsed.folders) {
+        appData = parsed;
+        saveApp();
+        renderAll();
+        toast('Restored');
+      }
+    }
+
+    function getEmbedUrl(url) {
+      if (!url) return '';
+      const m1 = url.match(/v=([a-zA-Z0-9_-]{6,})/);
+      if (m1) return `https://www.youtube.com/embed/${m1[1]}`;
+      const m2 = url.match(/youtu\.be\/([a-zA-Z0-9_-]{6,})/);
+      if (m2) return `https://www.youtube.com/embed/${m2[1]}`;
+      return '';
+    }
+
+    function renderAll() {
+      const f = appData.activeFolder;
+      document.getElementById('folderBar').innerHTML = FOLDERS.map(code => `
+        <div class="folder-card ${code === f ? 'active' : ''}" onclick="selectFolder('${code}')">
+          ${code}
+          <small>${appData.folders[code].notes.length} Notes • ${appData.folders[code].tests.length} Tests</small>
+        </div>
+      `).join('');
+
+      document.getElementById('notesHeading').textContent = `${f} — Notes`;
+      document.getElementById('testsHeading').textContent = `${f} — Test Series`;
+
+      const fillBox = (arr, elId, isTest) => {
+        const el = document.getElementById(elId);
+        if (!arr.length) {
+          el.innerHTML = '<p style="font-size:12.5px;color:var(--muted);">No items.</p>';
+          return;
+        }
+        el.innerHTML = arr.map(it => {
+          const isCbt = isTest && Array.isArray(it.questions) && it.questions.length > 0;
+          const badge = isCbt ? ` • ${it.questions.length} Qs (${it.mins || 120}m)` : '';
+          return `
+            <div class="item-box">
+              <div>
+                <div class="item-title">${it.title}</div>
+                <div class="item-sub">${it.price > 0 ? '₹' + it.price : 'Free'}${badge}</div>
+              </div>
+              <button type="button" class="btn ${it.price > 0 ? 'btn-gold' : 'btn-blue'}" onclick='triggerItem(${JSON.stringify(it).replace(/'/g, "&#39;")})'>
+                ${it.price > 0 ? 'Pay & Start' : (isCbt ? 'Start CBT' : 'Open')}
+              </button>
+            </div>
+          `;
+        }).join('');
+      };
+
+      fillBox(appData.folders[f].notes, 'notesList', false);
+      fillBox(appData.folders[f].tests, 'testsList', true);
+
+      document.getElementById('liveTitle').textContent = appData.live.title;
+      document.getElementById('liveInfo').textContent = appData.live.info;
+      document.getElementById('liveExternalBtn').href = appData.live.url || '#';
+      const emb = getEmbedUrl(appData.live.url);
+      document.getElementById('liveFrameWrap').innerHTML = emb
+        ? `<iframe width="100%" height="340" style="border:0;border-radius:10px;" src="${emb}" allowfullscreen></iframe>`
+        : '';
+
+      document.getElementById('admFolderTag').textContent = f;
+      document.getElementById('admLiveTitle').value = appData.live.title;
+      document.getElementById('admLiveInfo').value = appData.live.info;
+      document.getElementById('admLiveUrl').value = appData.live.url;
+      document.getElementById('admUpiId').value = appData.upiId;
+      document.getElementById('admQrUrl').value = appData.qrUrl;
+
+      const merged = [
+        ...appData.folders[f].notes.map(x => ({ ...x, _t: 'notes', _lbl: 'Notes' })),
+        ...appData.folders[f].tests.map(x => ({ ...x, _t: 'tests', _lbl: 'Test' }))
+      ];
+      document.getElementById('admItemsList').innerHTML = merged.length
+        ? merged.map(x => `
+            <div class="item-box">
+              <div>
+                <div class="item-title">[${x._lbl}] ${x.title}</div>
+                <div class="item-sub">₹${x.price}</div>
+              </div>
+              <button type="button" class="btn btn-red" onclick="deleteItem('${f}', '${x._t}', '${x.id}')">Delete</button>
+            </div>
+          `).join('')
+        : '<p style="font-size:12px;color:var(--muted);">Empty</p>';
+    }
+
+    loadApp();
+  </script>
+</body>
+</html>
