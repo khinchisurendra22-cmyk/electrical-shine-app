@@ -7,12 +7,13 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
-      --navy: #0b1f3a;
+      --navy: #071933;
+      --navy-2: #0f2d59;
       --blue: #1d4ed8;
       --blue-soft: #dbeafe;
       --gold: #f59e0b;
       --gold-light: #fef3c7;
-      --bg: #f1f5f9;
+      --bg: #eef2f7;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
@@ -25,9 +26,9 @@
     body { background: var(--bg); color: var(--text); }
 
     header {
-      background: linear-gradient(135deg, var(--navy), var(--blue));
+      background: linear-gradient(135deg, var(--navy), var(--navy-2));
       color: #fff;
-      padding: 13px 16px;
+      padding: 12px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -36,14 +37,35 @@
       position: sticky;
       top: 0;
       z-index: 50;
+      box-shadow: 0 3px 12px rgba(7, 25, 51, 0.22);
     }
-    .brand h1 { font-size: 17px; font-weight: 800; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), #fbbf24);
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .brand h1 { font-size: 16.5px; font-weight: 800; letter-spacing: 0.2px; }
 
     .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .tab-btn {
-      background: rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.12);
       color: #fff;
-      border: 1px solid rgba(255,255,255,0.25);
+      border: 1px solid rgba(255,255,255,0.22);
       padding: 8px 13px;
       border-radius: 8px;
       font-size: 12.5px;
@@ -52,31 +74,48 @@
     }
     .tab-btn.active { background: var(--gold); color: #0f172a; border-color: var(--gold); }
 
-    .student-badge {
-      background: rgba(255,255,255,0.16);
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 11.5px;
-      font-weight: 700;
+    .container { max-width: 1220px; margin: 14px auto; padding: 0 12px 54px; }
+
+    /* BANNER + LOGO SECTION */
+    .hero-banner {
+      background: linear-gradient(125deg, #071933 0%, #133b7a 60%, #1d4ed8 100%);
       color: #fff;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
+      border: 1px solid rgba(255,255,255,0.14);
     }
-
-    .container { max-width: 1180px; margin: 15px auto; padding: 0 12px 50px; }
-
-    .login-card {
-      max-width: 430px;
-      margin: 26px auto;
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    .hero-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .hero-logo-box {
+      width: 66px;
+      height: 66px;
+      border-radius: 16px;
+      background: #ffffff;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 22px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+      overflow: hidden;
+      flex-shrink: 0;
     }
-    .login-card h2 { font-size: 17px; color: var(--navy); margin-bottom: 12px; }
+    .hero-logo-box img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-title { font-size: 20px; font-weight: 900; }
+    .hero-sub { font-size: 12.5px; color: #fde68a; font-weight: 600; margin-top: 3px; }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
+    /* FOLDERS GRID */
     .folders-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
       gap: 10px;
       margin-bottom: 16px;
     }
@@ -84,16 +123,30 @@
       background: #fff;
       border: 2px solid var(--border);
       border-radius: 12px;
-      padding: 13px;
+      padding: 12px 10px;
       text-align: center;
       cursor: pointer;
       font-weight: 800;
+      font-size: 13.5px;
+      transition: 0.15s ease;
     }
-    .folder-card.active { border-color: var(--blue); background: #eff6ff; color: var(--blue); }
-    .folder-card small { display: block; font-weight: 600; color: var(--muted); margin-top: 4px; font-size: 11px; }
+    .folder-card:hover { border-color: #93c5fd; }
+    .folder-card.active {
+      border-color: var(--blue);
+      background: #eff6ff;
+      color: var(--blue);
+      box-shadow: 0 2px 10px rgba(29, 78, 216, 0.12);
+    }
+    .folder-card small {
+      display: block;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 4px;
+      font-size: 10.5px;
+    }
 
     .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    @media (min-width: 860px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 880px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
 
     .card {
       background: var(--card);
@@ -103,12 +156,12 @@
       margin-bottom: 14px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
-    .card h2 { font-size: 15px; color: var(--navy); margin-bottom: 10px; }
+    .card h2 { font-size: 15.5px; color: var(--navy); margin-bottom: 10px; }
 
     .item-box {
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 11px;
+      padding: 11px 12px;
       margin-bottom: 10px;
       background: #f8fafc;
       display: flex;
@@ -117,13 +170,13 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-    .item-title { font-size: 13.5px; font-weight: 700; }
+    .item-title { font-size: 13.5px; font-weight: 700; color: var(--text); }
     .item-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
     .btn {
       border: none;
       border-radius: 8px;
-      padding: 8px 12px;
+      padding: 8px 13px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
@@ -179,7 +232,7 @@
       display: grid;
       grid-template-columns: repeat(10, 1fr);
       gap: 5px;
-      max-height: 210px;
+      max-height: 220px;
       overflow-y: auto;
       margin-top: 8px;
     }
@@ -194,6 +247,24 @@
     }
     .p-btn.done { background: #dcfce7; border-color: var(--green); color: #14532d; }
     .p-btn.cur { outline: 2.5px solid var(--blue); }
+
+    .class-stage {
+      background: #0b1120;
+      color: #fff;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .class-badge {
+      display: inline-block;
+      background: #dc2626;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
 
     .qr-box {
       text-align: center;
@@ -240,50 +311,43 @@
 <body>
 
   <header>
-    <div class="brand">
+    <div class="brand" onclick="handleHeaderTap()" title="Electrical Shine Institute">
+      <div class="brand-logo" id="hdrLogoBox">ESI</div>
       <h1>Electrical Shine Institute</h1>
     </div>
     <div class="nav-tabs">
-      <button type="button" class="tab-btn active" id="tabStudy" onclick="switchTab('study')">Notes & Test Series</button>
-      <button type="button" class="tab-btn" id="tabLive" onclick="switchTab('live')">Live Class</button>
+      <button type="button" class="tab-btn active" id="tabStudy" onclick="switchTab('study')">Courses & Test Series</button>
+      <button type="button" class="tab-btn" id="tabClass" onclick="switchTab('class')">Online Class</button>
       <button type="button" class="tab-btn hidden" id="tabAdmin" onclick="switchTab('admin')">Admin Panel</button>
-      <span class="student-badge hidden" id="studentBadge"></span>
-      <button type="button" class="tab-btn hidden" id="btnSwitchUser" onclick="logoutStudent()">Change User</button>
     </div>
   </header>
 
   <div class="container">
     <div id="toastMsg" class="msg"></div>
 
-    <!-- DIRECT STUDENT LOGIN (NO PASSWORD) -->
-    <div id="viewLogin" class="login-card">
-      <h2>Student Login</h2>
-      <label class="lbl">Student Name</label>
-      <input type="text" id="loginName" class="inp" placeholder="Student Name" />
+    <!-- BANNER + LOGO (SHOWN IMMEDIATELY ON OPEN) -->
+    <section class="hero-banner" id="homeBanner">
+      <div class="hero-left">
+        <div class="hero-logo-box" id="bannerLogoBox">ESI</div>
+        <div>
+          <div class="hero-title" id="bannerTitle">Electrical Shine Institute</div>
+          <div class="hero-sub" id="bannerSubtitle">GATE • ESE • NLC • PSUS • AE • JE • RRB JE CBT2 • SSC JE CBT2</div>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-gold" onclick="switchTab('class')">Join Online Class</button>
+        <button type="button" class="btn btn-outline" onclick="switchTab('study')">Open Folders</button>
+      </div>
+    </section>
 
-      <label class="lbl">Mobile Number</label>
-      <input type="tel" id="loginPhone" class="inp" placeholder="Mobile Number" />
-
-      <label class="lbl">Exam Folder</label>
-      <select id="loginExam" class="inp">
-        <option value="AE">AE</option>
-        <option value="JE">JE</option>
-        <option value="PSU">PSU</option>
-        <option value="GATE">GATE</option>
-        <option value="ESE">ESE</option>
-      </select>
-
-      <button type="button" class="btn btn-blue" style="width:100%;padding:10px;" onclick="directStudentLogin()">Enter</button>
-    </div>
-
-    <!-- TAB 1: FOLDERS (AE / JE / PSU / GATE / ESE) -->
-    <div id="viewStudy" class="hidden">
+    <!-- TAB 1: EXAM FOLDERS -> COURSES & TEST SERIES -->
+    <div id="viewStudy">
       <div class="folders-grid" id="folderBar"></div>
 
       <div class="grid-2">
         <div class="card">
-          <h2 id="notesHeading">Notes</h2>
-          <div id="notesList"></div>
+          <h2 id="coursesHeading">Courses</h2>
+          <div id="coursesList"></div>
         </div>
 
         <div class="card">
@@ -293,7 +357,23 @@
       </div>
     </div>
 
-    <!-- TAB 2: BUILT-IN CBT EXAM RUNNER -->
+    <!-- TAB 2: ONLINE CLASS -->
+    <div id="viewClass" class="hidden">
+      <div class="card">
+        <div class="class-stage">
+          <span class="class-badge">ONLINE CLASSROOM</span>
+          <h2 id="classTitle" style="color:#fff;margin-bottom:4px;">Electrical Shine Institute — Online Class</h2>
+          <p id="classSchedule" style="font-size:13px;color:#cbd5e1;margin-bottom:10px;"></p>
+          <div id="classEmbedWrap"></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <a id="classJoinBtn" href="#" target="_blank" rel="noopener" class="btn btn-red">Launch Class Room / Stream</a>
+          <button type="button" class="btn btn-outline" onclick="switchTab('study')">← Back to Folders</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: BUILT-IN CBT EXAM RUNNER -->
     <div id="viewExam" class="hidden">
       <div class="grid-2">
         <div class="card">
@@ -327,60 +407,38 @@
       </div>
     </div>
 
-    <!-- TAB 3: LIVE CLASS -->
-    <div id="viewLive" class="hidden">
-      <div class="card">
-        <h2 id="liveTitle">Live Class</h2>
-        <p id="liveInfo" style="font-size:13px;color:var(--muted);margin-bottom:12px;"></p>
-        <div id="liveFrameWrap" style="margin-bottom:12px;"></div>
-        <a id="liveExternalBtn" href="#" target="_blank" rel="noopener" class="btn btn-red">Open Live Class</a>
-      </div>
-    </div>
-
-    <!-- TAB 4: ADMIN PANEL (HIDDEN FROM STUDENTS; OPEN VIA #admin) -->
+    <!-- TAB 4: HIDDEN ADMIN PANEL (NO PASSWORD; OPEN VIA #admin OR 5 TAPS ON HEADER LOGO) -->
     <div id="viewAdmin" class="hidden">
       <div class="grid-2">
         <div class="card">
-          <h2>1. Add Notes / External Test</h2>
+          <h2>1. Add Course or External Test to Folder</h2>
           <label class="lbl">Folder</label>
-          <select id="admFolder" class="inp">
-            <option value="AE">AE</option>
-            <option value="JE">JE</option>
-            <option value="PSU">PSU</option>
-            <option value="GATE">GATE</option>
-            <option value="ESE">ESE</option>
-          </select>
+          <select id="admFolder" class="inp"></select>
 
-          <label class="lbl">Category</label>
+          <label class="lbl">Section</label>
           <select id="admType" class="inp">
-            <option value="notes">Notes</option>
-            <option value="tests">Test Series</option>
+            <option value="courses">Courses</option>
+            <option value="tests">Test Series (Link)</option>
           </select>
 
           <label class="lbl">Title</label>
-          <input type="text" id="admTitle" class="inp" placeholder="Title" />
+          <input type="text" id="admTitle" class="inp" placeholder="e.g. RRB JE CBT2 Electrical Batch" />
 
-          <label class="lbl">URL / Link</label>
+          <label class="lbl">Class / Course / PDF Link</label>
           <input type="text" id="admUrl" class="inp" placeholder="https://..." />
 
           <label class="lbl">Price (₹ — 0 for Free)</label>
           <input type="number" id="admPrice" class="inp" value="0" min="0" />
 
-          <button type="button" class="btn btn-green" onclick="addSimpleItem()">Save Item</button>
+          <button type="button" class="btn btn-green" onclick="addSimpleItem()">Save to Folder</button>
         </div>
 
         <div class="card">
-          <h2>2. Upload PDF / JSON → Live CBT Test</h2>
+          <h2>2. Upload PDF / JSON → Publish CBT Test Series</h2>
           <label class="lbl">Target Folder</label>
-          <select id="pdfTargetFolder" class="inp">
-            <option value="JE">JE</option>
-            <option value="AE">AE</option>
-            <option value="PSU">PSU</option>
-            <option value="GATE">GATE</option>
-            <option value="ESE">ESE</option>
-          </select>
+          <select id="pdfTargetFolder" class="inp"></select>
 
-          <label class="lbl">Upload File (.pdf or .json)</label>
+          <label class="lbl">Upload Question PDF (.pdf) OR JSON (.json)</label>
           <input type="file" id="admFileUpload" accept="application/pdf,.json" class="inp" onchange="handleAdminFile(event)" />
 
           <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
@@ -409,37 +467,43 @@
 
       <div class="grid-2">
         <div class="card">
-          <h2>3. Live Class & UPI</h2>
-          <label class="lbl">Live Class Title</label>
-          <input type="text" id="admLiveTitle" class="inp" />
+          <h2>3. Update Online Class, Banner Logo & UPI</h2>
+          <label class="lbl">Banner Tagline</label>
+          <input type="text" id="admBannerSub" class="inp" />
 
-          <label class="lbl">Live Class Info</label>
-          <input type="text" id="admLiveInfo" class="inp" />
+          <label class="lbl">Logo Image URL (Optional)</label>
+          <input type="text" id="admLogoUrl" class="inp" placeholder="https://...logo.png" />
 
-          <label class="lbl">Live Class URL</label>
-          <input type="text" id="admLiveUrl" class="inp" />
+          <label class="lbl">Online Class Title</label>
+          <input type="text" id="admClassTitle" class="inp" />
+
+          <label class="lbl">Online Class Schedule / Topic</label>
+          <input type="text" id="admClassSchedule" class="inp" />
+
+          <label class="lbl">Online Class URL (YouTube / Meet / Zoom / Stream)</label>
+          <input type="text" id="admClassUrl" class="inp" />
 
           <label class="lbl">UPI ID</label>
           <input type="text" id="admUpiId" class="inp" />
 
-          <label class="lbl">UPI QR Image URL</label>
+          <label class="lbl">UPI QR Image URL (Optional)</label>
           <input type="text" id="admQrUrl" class="inp" placeholder="https://...qr.png" />
 
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-blue" onclick="saveSettings()">Save Settings</button>
+            <button type="button" class="btn btn-blue" onclick="saveSettings()">Save All Updates</button>
             <button type="button" class="btn btn-outline" onclick="hideAdminPanel()">Hide Admin</button>
           </div>
         </div>
 
         <div class="card">
-          <h2>4. Backup / Restore & Items (<span id="admFolderTag">JE</span>)</h2>
+          <h2>4. Backup / Restore & Manage (<span id="admFolderTag">GATE</span>)</h2>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
             <button type="button" class="btn btn-gold" onclick="downloadBackupJson()">Download Backup</button>
             <label class="btn btn-outline" style="cursor:pointer;">
               Restore Backup <input type="file" accept=".json" style="display:none;" onchange="restoreBackupJson(event)" />
             </label>
           </div>
-          <div id="admItemsList" style="max-height:240px;overflow-y:auto;"></div>
+          <div id="admItemsList" style="max-height:260px;overflow-y:auto;"></div>
         </div>
       </div>
     </div>
@@ -472,9 +536,8 @@
         'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
 
-    const DB_KEY = 'esi_shine_portal_v2';
-    const STUDENT_KEY = 'esi_shine_user_v2';
-    const FOLDERS = ['AE', 'JE', 'PSU', 'GATE', 'ESE'];
+    const DB_KEY = 'esi_pro_coaching_v1';
+    const FOLDERS = ['GATE', 'ESE', 'NLC', 'PSUS', 'AE', 'JE', 'RRB JE CBT2', 'SSC JE CBT2'];
 
     const SAMPLE_TEST_QS = [
       {
@@ -500,42 +563,38 @@
       }
     ];
 
+    function makeDefaultFolders() {
+      const obj = {};
+      FOLDERS.forEach((f, idx) => {
+        obj[f] = {
+          courses: [
+            { id: `${f}-c1`, title: `${f} Complete Electrical Course`, url: '#class', price: 0 }
+          ],
+          tests: [
+            { id: `${f}-t1`, title: `${f} Full CBT Mock 01`, mins: 120, price: idx > 3 ? 0 : 99, questions: SAMPLE_TEST_QS }
+          ]
+        };
+      });
+      return obj;
+    }
+
     const DEFAULT_DATA = {
-      activeFolder: 'JE',
+      activeFolder: 'GATE',
+      bannerSubtitle: 'GATE • ESE • NLC • PSUS • AE • JE • RRB JE CBT2 • SSC JE CBT2',
+      logoUrl: '',
       upiId: 'sknitukhinchi@ibl',
       qrUrl: '',
-      live: {
-        title: 'Electrical Shine Institute — Live Class',
-        info: 'Live Class Session',
+      onlineClass: {
+        title: 'Electrical Shine Institute — Online Class',
+        schedule: 'Live & Recorded Concept Session',
         url: 'https://youtube.com/@electricalshineinstitue'
       },
-      folders: {
-        AE: {
-          notes: [{ id: 'ae-n1', title: 'AE Notes', url: '#notes-ae', price: 0 }],
-          tests: [{ id: 'ae-t1', title: 'AE CBT Test 01', mins: 60, price: 0, questions: SAMPLE_TEST_QS }]
-        },
-        JE: {
-          notes: [{ id: 'je-n1', title: 'JE Notes', url: '#notes-je', price: 0 }],
-          tests: [{ id: 'je-t1', title: 'JE CBT Test 01', mins: 120, price: 0, questions: SAMPLE_TEST_QS }]
-        },
-        PSU: {
-          notes: [{ id: 'psu-n1', title: 'PSU Notes', url: '#notes-psu', price: 0 }],
-          tests: [{ id: 'psu-t1', title: 'PSU CBT Test 01', mins: 90, price: 99, questions: SAMPLE_TEST_QS }]
-        },
-        GATE: {
-          notes: [{ id: 'gate-n1', title: 'GATE Notes', url: '#notes-gate', price: 0 }],
-          tests: [{ id: 'gate-t1', title: 'GATE CBT Test 01', mins: 180, price: 149, questions: SAMPLE_TEST_QS }]
-        },
-        ESE: {
-          notes: [{ id: 'ese-n1', title: 'ESE Notes', url: '#notes-ese', price: 0 }],
-          tests: [{ id: 'ese-t1', title: 'ESE CBT Test 01', mins: 120, price: 149, questions: SAMPLE_TEST_QS }]
-        }
-      }
+      folders: makeDefaultFolders()
     };
 
     let appData = structuredClone(DEFAULT_DATA);
-    let currentStudent = null;
     let adminVisible = false;
+    let headerTaps = 0;
     let pendingItem = null;
     let draftParsedQuestions = [];
 
@@ -546,7 +605,13 @@
     let cbtSecs = 7200;
     let cbtTimer = null;
 
-    function openAdminFromHash() {
+    function populateFolderSelects() {
+      const opts = FOLDERS.map(f => `<option value="${f}">${f}</option>`).join('');
+      document.getElementById('admFolder').innerHTML = opts;
+      document.getElementById('pdfTargetFolder').innerHTML = opts;
+    }
+
+    function openAdminIfRequested() {
       if (window.location.hash === '#admin') {
         adminVisible = true;
         document.getElementById('tabAdmin').classList.remove('hidden');
@@ -555,75 +620,33 @@
     }
 
     function loadApp() {
+      populateFolderSelects();
       try {
         const raw = localStorage.getItem(DB_KEY);
-        if (raw) appData = Object.assign(structuredClone(DEFAULT_DATA), JSON.parse(raw));
-        const stuRaw = localStorage.getItem(STUDENT_KEY);
-        if (stuRaw) currentStudent = JSON.parse(stuRaw);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appData = Object.assign(structuredClone(DEFAULT_DATA), parsed);
+          const fresh = makeDefaultFolders();
+          FOLDERS.forEach(f => {
+            if (!appData.folders[f]) appData.folders[f] = fresh[f];
+            if (!Array.isArray(appData.folders[f].courses)) appData.folders[f].courses = fresh[f].courses;
+            if (!Array.isArray(appData.folders[f].tests)) appData.folders[f].tests = fresh[f].tests;
+          });
+        }
       } catch (e) {}
 
-      syncStudentHeader();
       renderAll();
-
       if (window.location.hash === '#admin') {
-        openAdminFromHash();
-      } else if (currentStudent) {
-        switchTab('study');
+        openAdminIfRequested();
       } else {
-        showLoginScreen();
+        switchTab('study');
       }
     }
 
-    window.addEventListener('hashchange', openAdminFromHash);
+    window.addEventListener('hashchange', openAdminIfRequested);
 
     function saveApp() {
       localStorage.setItem(DB_KEY, JSON.stringify(appData));
-    }
-
-    function directStudentLogin() {
-      const name = document.getElementById('loginName').value.trim() || 'Student';
-      const phone = document.getElementById('loginPhone').value.trim();
-      const exam = document.getElementById('loginExam').value || 'JE';
-
-      currentStudent = { name, phone, exam };
-      localStorage.setItem(STUDENT_KEY, JSON.stringify(currentStudent));
-      appData.activeFolder = exam;
-      saveApp();
-
-      syncStudentHeader();
-      renderAll();
-      switchTab('study');
-      toast(`${name} • ${exam}`);
-    }
-
-    function logoutStudent() {
-      currentStudent = null;
-      localStorage.removeItem(STUDENT_KEY);
-      adminVisible = false;
-      document.getElementById('tabAdmin').classList.add('hidden');
-      syncStudentHeader();
-      showLoginScreen();
-    }
-
-    function showLoginScreen() {
-      document.getElementById('viewLogin').classList.remove('hidden');
-      document.getElementById('viewStudy').classList.add('hidden');
-      document.getElementById('viewLive').classList.add('hidden');
-      document.getElementById('viewExam').classList.add('hidden');
-      document.getElementById('viewAdmin').classList.add('hidden');
-    }
-
-    function syncStudentHeader() {
-      const badge = document.getElementById('studentBadge');
-      const swBtn = document.getElementById('btnSwitchUser');
-      if (currentStudent) {
-        badge.textContent = `${currentStudent.name} • ${currentStudent.exam}`;
-        badge.classList.remove('hidden');
-        swBtn.classList.remove('hidden');
-      } else {
-        badge.classList.add('hidden');
-        swBtn.classList.add('hidden');
-      }
     }
 
     function toast(msg) {
@@ -631,6 +654,17 @@
       el.textContent = msg;
       el.classList.add('show');
       setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function handleHeaderTap() {
+      headerTaps++;
+      if (headerTaps >= 5) {
+        headerTaps = 0;
+        adminVisible = true;
+        document.getElementById('tabAdmin').classList.remove('hidden');
+        switchTab('admin');
+        toast('Admin Panel Opened');
+      }
     }
 
     function hideAdminPanel() {
@@ -643,14 +677,13 @@
     }
 
     function switchTab(tab) {
-      document.getElementById('viewLogin').classList.add('hidden');
       document.getElementById('viewStudy').classList.toggle('hidden', tab !== 'study');
-      document.getElementById('viewLive').classList.toggle('hidden', tab !== 'live');
+      document.getElementById('viewClass').classList.toggle('hidden', tab !== 'class');
       document.getElementById('viewExam').classList.toggle('hidden', tab !== 'exam');
       document.getElementById('viewAdmin').classList.toggle('hidden', tab !== 'admin' || !adminVisible);
 
       document.getElementById('tabStudy').classList.toggle('active', tab === 'study');
-      document.getElementById('tabLive').classList.toggle('active', tab === 'live');
+      document.getElementById('tabClass').classList.toggle('active', tab === 'class');
       document.getElementById('tabAdmin').classList.toggle('active', tab === 'admin');
     }
 
@@ -697,10 +730,12 @@
     function launchItemDirectly(item) {
       if (Array.isArray(item.questions) && item.questions.length > 0) {
         startCbtExam(item);
+      } else if (item.url === '#class') {
+        switchTab('class');
       } else if (item.url && item.url.startsWith('http')) {
         window.open(item.url, '_blank', 'noopener');
       } else {
-        toast('Opened: ' + item.title);
+        switchTab('class');
       }
     }
 
@@ -818,13 +853,14 @@
       const f = document.getElementById('admFolder').value;
       const type = document.getElementById('admType').value;
       const title = document.getElementById('admTitle').value.trim();
-      const url = document.getElementById('admUrl').value.trim() || '#';
+      const url = document.getElementById('admUrl').value.trim() || '#class';
       const price = Math.max(0, Number(document.getElementById('admPrice').value) || 0);
 
       if (!title) return alert('Title likhein');
       appData.folders[f][type].push({ id: Date.now().toString(), title, url, price });
       document.getElementById('admTitle').value = '';
       document.getElementById('admUrl').value = '';
+      appData.activeFolder = f;
       saveApp();
       renderAll();
       toast('Saved');
@@ -900,7 +936,7 @@
     function publishParsedCbtTest() {
       if (!draftParsedQuestions.length) return alert('Parse questions first');
       const f = document.getElementById('pdfTargetFolder').value;
-      const title = document.getElementById('pdfTestTitle').value.trim() || `${f} CBT Test`;
+      const title = document.getElementById('pdfTestTitle').value.trim() || `${f} CBT Mock Test`;
       const mins = Math.max(1, Number(document.getElementById('pdfTestMins').value) || 120);
       const price = Math.max(0, Number(document.getElementById('pdfTestPrice').value) || 0);
 
@@ -929,9 +965,11 @@
     }
 
     function saveSettings() {
-      appData.live.title = document.getElementById('admLiveTitle').value.trim() || 'Electrical Shine Institute — Live Class';
-      appData.live.info = document.getElementById('admLiveInfo').value.trim();
-      appData.live.url = document.getElementById('admLiveUrl').value.trim();
+      appData.bannerSubtitle = document.getElementById('admBannerSub').value.trim() || DEFAULT_DATA.bannerSubtitle;
+      appData.logoUrl = document.getElementById('admLogoUrl').value.trim();
+      appData.onlineClass.title = document.getElementById('admClassTitle').value.trim() || 'Electrical Shine Institute — Online Class';
+      appData.onlineClass.schedule = document.getElementById('admClassSchedule').value.trim();
+      appData.onlineClass.url = document.getElementById('admClassUrl').value.trim();
       appData.upiId = document.getElementById('admUpiId').value.trim() || 'sknitukhinchi@ibl';
       appData.qrUrl = document.getElementById('admQrUrl').value.trim();
       saveApp();
@@ -944,7 +982,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'esi_backup.json';
+      a.download = 'electrical_shine_backup.json';
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
@@ -954,7 +992,7 @@
       if (!file) return;
       const parsed = JSON.parse(await file.text());
       if (parsed && parsed.folders) {
-        appData = parsed;
+        appData = Object.assign(structuredClone(DEFAULT_DATA), parsed);
         saveApp();
         renderAll();
         toast('Restored');
@@ -972,20 +1010,32 @@
 
     function renderAll() {
       const f = appData.activeFolder;
+
+      // Banner & Logo
+      document.getElementById('bannerSubtitle').textContent = appData.bannerSubtitle;
+      if (appData.logoUrl) {
+        document.getElementById('bannerLogoBox').innerHTML = `<img src="${appData.logoUrl}" alt="Logo" />`;
+        document.getElementById('hdrLogoBox').innerHTML = `<img src="${appData.logoUrl}" alt="Logo" style="width:100%;height:100%;object-fit:cover;border-radius:10px;" />`;
+      } else {
+        document.getElementById('bannerLogoBox').textContent = 'ESI';
+        document.getElementById('hdrLogoBox').textContent = 'ESI';
+      }
+
+      // Folders Bar
       document.getElementById('folderBar').innerHTML = FOLDERS.map(code => `
         <div class="folder-card ${code === f ? 'active' : ''}" onclick="selectFolder('${code}')">
           ${code}
-          <small>${appData.folders[code].notes.length} Notes • ${appData.folders[code].tests.length} Tests</small>
+          <small>${appData.folders[code].courses.length} Courses • ${appData.folders[code].tests.length} Tests</small>
         </div>
       `).join('');
 
-      document.getElementById('notesHeading').textContent = `${f} — Notes`;
+      document.getElementById('coursesHeading').textContent = `${f} — Courses`;
       document.getElementById('testsHeading').textContent = `${f} — Test Series`;
 
       const fillBox = (arr, elId, isTest) => {
         const el = document.getElementById(elId);
         if (!arr.length) {
-          el.innerHTML = '<p style="font-size:12.5px;color:var(--muted);">No items.</p>';
+          el.innerHTML = '<p style="font-size:12.5px;color:var(--muted);">No items yet.</p>';
           return;
         }
         el.innerHTML = arr.map(it => {
@@ -998,33 +1048,39 @@
                 <div class="item-sub">${it.price > 0 ? '₹' + it.price : 'Free'}${badge}</div>
               </div>
               <button type="button" class="btn ${it.price > 0 ? 'btn-gold' : 'btn-blue'}" onclick='triggerItem(${JSON.stringify(it).replace(/'/g, "&#39;")})'>
-                ${it.price > 0 ? 'Pay & Start' : (isCbt ? 'Start CBT' : 'Open')}
+                ${it.price > 0 ? 'Pay & Start' : (isCbt ? 'Start CBT' : 'Open Class')}
               </button>
             </div>
           `;
         }).join('');
       };
 
-      fillBox(appData.folders[f].notes, 'notesList', false);
+      fillBox(appData.folders[f].courses, 'coursesList', false);
       fillBox(appData.folders[f].tests, 'testsList', true);
 
-      document.getElementById('liveTitle').textContent = appData.live.title;
-      document.getElementById('liveInfo').textContent = appData.live.info;
-      document.getElementById('liveExternalBtn').href = appData.live.url || '#';
-      const emb = getEmbedUrl(appData.live.url);
-      document.getElementById('liveFrameWrap').innerHTML = emb
-        ? `<iframe width="100%" height="340" style="border:0;border-radius:10px;" src="${emb}" allowfullscreen></iframe>`
-        : '';
+      // Online Class Tab
+      document.getElementById('classTitle').textContent = appData.onlineClass.title;
+      document.getElementById('classSchedule').textContent = appData.onlineClass.schedule;
+      document.getElementById('classJoinBtn').href = appData.onlineClass.url || '#';
+      const emb = getEmbedUrl(appData.onlineClass.url);
+      document.getElementById('classEmbedWrap').innerHTML = emb
+        ? `<iframe width="100%" height="360" style="border:0;border-radius:10px;" src="${emb}" allowfullscreen></iframe>`
+        : '<p style="font-size:12.5px;color:#cbd5e1;">Click "Launch Class Room / Stream" below to join the session.</p>';
 
+      // Admin Sync
+      document.getElementById('admFolder').value = f;
+      document.getElementById('pdfTargetFolder').value = f;
       document.getElementById('admFolderTag').textContent = f;
-      document.getElementById('admLiveTitle').value = appData.live.title;
-      document.getElementById('admLiveInfo').value = appData.live.info;
-      document.getElementById('admLiveUrl').value = appData.live.url;
+      document.getElementById('admBannerSub').value = appData.bannerSubtitle;
+      document.getElementById('admLogoUrl').value = appData.logoUrl;
+      document.getElementById('admClassTitle').value = appData.onlineClass.title;
+      document.getElementById('admClassSchedule').value = appData.onlineClass.schedule;
+      document.getElementById('admClassUrl').value = appData.onlineClass.url;
       document.getElementById('admUpiId').value = appData.upiId;
       document.getElementById('admQrUrl').value = appData.qrUrl;
 
       const merged = [
-        ...appData.folders[f].notes.map(x => ({ ...x, _t: 'notes', _lbl: 'Notes' })),
+        ...appData.folders[f].courses.map(x => ({ ...x, _t: 'courses', _lbl: 'Course' })),
         ...appData.folders[f].tests.map(x => ({ ...x, _t: 'tests', _lbl: 'Test' }))
       ];
       document.getElementById('admItemsList').innerHTML = merged.length
