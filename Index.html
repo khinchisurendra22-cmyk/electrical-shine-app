@@ -39,7 +39,7 @@
       z-index: 50;
       box-shadow: 0 3px 12px rgba(7, 25, 51, 0.22);
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
     .brand-logo {
       width: 40px;
       height: 40px;
@@ -57,22 +57,30 @@
     .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
     .brand h1 { font-size: 16.5px; font-weight: 800; }
 
-    .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .nav-tabs { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
     .tab-btn {
       background: rgba(255,255,255,0.12);
       color: #fff;
       border: 1px solid rgba(255,255,255,0.22);
-      padding: 8px 13px;
+      padding: 7px 12px;
       border-radius: 8px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
     .tab-btn.active { background: var(--gold); color: #0f172a; border-color: var(--gold); }
+    .user-pill {
+      background: rgba(22, 163, 74, 0.22);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #dcfce7;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
 
     .container { max-width: 1220px; margin: 14px auto; padding: 0 12px 54px; }
 
-    /* BANNER + LOGO ON OPEN */
     .banner-card {
       background: #071933;
       border-radius: 16px;
@@ -81,12 +89,7 @@
       border: 1px solid var(--border);
       box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
     }
-    .banner-img {
-      width: 100%;
-      max-height: 290px;
-      object-fit: cover;
-      display: block;
-    }
+    .banner-img { width: 100%; max-height: 290px; object-fit: cover; display: block; }
     .banner-bar {
       background: linear-gradient(125deg, #071933 0%, #133b7a 65%, #1d4ed8 100%);
       color: #fff;
@@ -114,10 +117,9 @@
     }
     .banner-logo img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* FOLDERS */
     .folders-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
       gap: 10px;
       margin-bottom: 16px;
     }
@@ -129,20 +131,10 @@
       text-align: center;
       cursor: pointer;
       font-weight: 800;
-      font-size: 13.5px;
+      font-size: 13px;
     }
-    .folder-card.active {
-      border-color: var(--blue);
-      background: #eff6ff;
-      color: var(--blue);
-    }
-    .folder-card small {
-      display: block;
-      font-weight: 600;
-      color: var(--muted);
-      margin-top: 4px;
-      font-size: 10.5px;
-    }
+    .folder-card.active { border-color: var(--blue); background: #eff6ff; color: var(--blue); }
+    .folder-card small { display: block; font-weight: 600; color: var(--muted); margin-top: 4px; font-size: 10.5px; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 880px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
@@ -248,6 +240,7 @@
     .p-btn.done { background: #dcfce7; border-color: var(--green); color: #14532d; }
     .p-btn.cur { outline: 2.5px solid var(--blue); }
 
+    /* LIVE CLASS & TEACHER STUDIO */
     .class-stage {
       background: #0b1120;
       color: #fff;
@@ -264,6 +257,24 @@
       padding: 3px 9px;
       border-radius: 999px;
       margin-bottom: 8px;
+    }
+    video.studio-video {
+      width: 100%;
+      max-height: 360px;
+      background: #000;
+      border-radius: 10px;
+      margin-top: 10px;
+      display: block;
+    }
+    canvas.board-canvas {
+      width: 100%;
+      height: 320px;
+      background: #ffffff;
+      border: 2px solid var(--navy-2);
+      border-radius: 10px;
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
     }
 
     .qr-box {
@@ -293,6 +304,18 @@
       width: 100%;
       padding: 18px;
     }
+    .auth-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .auth-tab {
+      flex: 1;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .auth-tab.active { background: var(--blue); color: #fff; border-color: var(--blue); }
 
     .hidden { display: none; }
     .msg {
@@ -311,21 +334,24 @@
 <body>
 
   <header>
-    <div class="brand">
+    <div class="brand" onclick="switchTab('study')">
       <div class="brand-logo" id="hdrLogoBox">ESI</div>
       <h1>Electrical Shine Institute</h1>
     </div>
     <div class="nav-tabs">
-      <button type="button" class="tab-btn active" id="tabStudy" onclick="switchTab('study')">Courses & Test Series</button>
-      <button type="button" class="tab-btn" id="tabClass" onclick="switchTab('class')">Online Class</button>
+      <button type="button" class="tab-btn active" id="tabStudy" onclick="switchTab('study')">Courses & Tests</button>
+      <button type="button" class="tab-btn" id="tabClass" onclick="switchTab('class')">Live Class</button>
+      <button type="button" class="tab-btn hidden" id="tabStudio" onclick="switchTab('studio')">Live Studio</button>
       <button type="button" class="tab-btn hidden" id="tabAdmin" onclick="switchTab('admin')">Admin Panel</button>
+      <span class="user-pill hidden" id="userBadge"></span>
+      <button type="button" class="tab-btn" id="btnAuthAction" onclick="openLoginModal()">Login</button>
     </div>
   </header>
 
   <div class="container">
     <div id="toastMsg" class="msg"></div>
 
-    <!-- BANNER + LOGO (VISIBLE IMMEDIATELY ON OPEN; NO STUDENT LOGIN) -->
+    <!-- BANNER + LOGO -->
     <section class="banner-card" id="homeBanner">
       <img id="bannerImg" src="banner.png" alt="Electrical Shine Institute Banner" class="banner-img" onerror="this.style.display='none'" />
       <div class="banner-bar">
@@ -337,22 +363,20 @@
           </div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-gold" onclick="switchTab('class')">Start / Join Class</button>
-          <button type="button" class="btn btn-outline" onclick="switchTab('study')">Exam Folders</button>
+          <button type="button" class="btn btn-gold" onclick="switchTab('class')">Join Live Class</button>
+          <a id="bannerTgBtn" href="https://t.me/electricalshineinstitute" target="_blank" rel="noopener" class="btn btn-outline">Telegram</a>
         </div>
       </div>
     </section>
 
-    <!-- TAB 1: EXAM FOLDERS -> COURSES & TEST SERIES -->
+    <!-- TAB 1: EXAM FOLDERS -->
     <div id="viewStudy">
       <div class="folders-grid" id="folderBar"></div>
-
       <div class="grid-2">
         <div class="card">
           <h2 id="coursesHeading">Courses</h2>
           <div id="coursesList"></div>
         </div>
-
         <div class="card">
           <h2 id="testsHeading">Test Series</h2>
           <div id="testsList"></div>
@@ -360,23 +384,53 @@
       </div>
     </div>
 
-    <!-- TAB 2: ONLINE CLASS (TEACHER TEACHING & STUDENT VIEW) -->
+    <!-- TAB 2: STUDENT LIVE CLASS ROOM -->
     <div id="viewClass" class="hidden">
       <div class="card">
         <div class="class-stage">
-          <span class="class-badge">ONLINE CLASSROOM</span>
+          <span class="class-badge">LIVE CLASSROOM</span>
           <h2 id="classTitle" style="color:#fff;margin-bottom:4px;">Electrical Shine Institute — Online Class</h2>
           <p id="classSchedule" style="font-size:13px;color:#cbd5e1;margin-bottom:10px;"></p>
           <div id="classEmbedWrap"></div>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-          <a id="classJoinBtn" href="#" target="_blank" rel="noopener" class="btn btn-red">Open Class Stream / Room</a>
+          <a id="classJoinBtn" href="#" target="_blank" rel="noopener" class="btn btn-red">Open Live Stream / Meeting</a>
           <button type="button" class="btn btn-outline" onclick="switchTab('study')">← Back to Folders</button>
         </div>
       </div>
     </div>
 
-    <!-- TAB 3: BUILT-IN CBT EXAM RUNNER -->
+    <!-- TAB 3: TEACHER LIVE STUDIO (ADMIN ONLY) -->
+    <div id="viewStudio" class="hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Camera, Mic & Screen Share (Live Teaching)</h2>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">
+            Yahan se aap apna Camera/Mic ya Screen Share (PPT/PDF/Notes) start karke YouTube Live, Google Meet ya Zoom par broadcast kar sakte hain.
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <button type="button" class="btn btn-blue" onclick="startTeacherCam()">Start Camera + Mic</button>
+            <button type="button" class="btn btn-purple" onclick="startTeacherScreen()">Share Screen</button>
+            <button type="button" class="btn btn-red" onclick="stopTeacherStream()">Stop Stream</button>
+          </div>
+          <video id="teacherVideo" class="studio-video" autoplay muted playsinline></video>
+        </div>
+
+        <div class="card">
+          <h2>Digital Whiteboard</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
+            <input type="color" id="penColor" value="#0f172a" title="Pen Color" style="width:36px;height:32px;border:none;cursor:pointer;" />
+            <input type="range" id="penSize" min="2" max="14" value="3" title="Pen Thickness" />
+            <button type="button" class="btn btn-outline" onclick="setBoardMode('pen')">Pen</button>
+            <button type="button" class="btn btn-outline" onclick="setBoardMode('eraser')">Eraser</button>
+            <button type="button" class="btn btn-red" onclick="clearBoard()">Clear Board</button>
+          </div>
+          <canvas id="whiteboard" class="board-canvas"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: CBT EXAM RUNNER -->
     <div id="viewExam" class="hidden">
       <div class="grid-2">
         <div class="card">
@@ -391,14 +445,11 @@
               <button type="button" class="btn btn-green" id="btnSubmitCbt" onclick="submitCbtExam()">Submit Test</button>
             </div>
           </div>
-
           <div id="cbtQuestionBox" style="border:1px solid var(--border);border-radius:10px;padding:12px;background:#f8fafc;"></div>
-
           <div style="display:flex;justify-content:space-between;margin-top:10px;">
             <button type="button" class="btn btn-outline" onclick="stepCbt(-1)">← Previous</button>
             <button type="button" class="btn btn-blue" onclick="stepCbt(1)">Save & Next →</button>
           </div>
-
           <div id="cbtResultBox" class="hidden" style="margin-top:14px;padding:13px;border-radius:10px;background:#eff6ff;border:1px solid #93c5fd;"></div>
         </div>
 
@@ -410,40 +461,33 @@
       </div>
     </div>
 
-    <!-- TAB 4: ADMIN PANEL (HIDDEN FROM STUDENTS; OPEN VIA #admin) -->
+    <!-- TAB 5: ADMIN PANEL (ONLY VISIBLE TO LOGGED-IN ADMIN) -->
     <div id="viewAdmin" class="hidden">
       <div class="grid-2">
         <div class="card">
-          <h2>1. Add Course or External Test to Folder</h2>
+          <h2>1. Add Course / Set Price</h2>
           <label class="lbl">Folder</label>
           <select id="admFolder" class="inp"></select>
-
           <label class="lbl">Section</label>
           <select id="admType" class="inp">
             <option value="courses">Courses</option>
             <option value="tests">Test Series (Link)</option>
           </select>
-
           <label class="lbl">Title</label>
-          <input type="text" id="admTitle" class="inp" placeholder="e.g. RRB JE CBT2 Machines Class" />
-
+          <input type="text" id="admTitle" class="inp" placeholder="e.g. RRB JE CBT2 Machines Batch" />
           <label class="lbl">Class / Course / PDF Link</label>
-          <input type="text" id="admUrl" class="inp" placeholder="https://..." />
-
+          <input type="text" id="admUrl" class="inp" placeholder="https://... or #class" />
           <label class="lbl">Price (₹ — 0 for Free)</label>
           <input type="number" id="admPrice" class="inp" value="0" min="0" />
-
-          <button type="button" class="btn btn-green" onclick="addSimpleItem()">Save to Folder</button>
+          <button type="button" class="btn btn-green" onclick="addSimpleItem()">Save Item</button>
         </div>
 
         <div class="card">
-          <h2>2. Upload PDF / JSON → Publish CBT Test Series</h2>
+          <h2>2. Upload PDF / JSON → Publish CBT Test</h2>
           <label class="lbl">Target Folder</label>
           <select id="pdfTargetFolder" class="inp"></select>
-
           <label class="lbl">Upload Question PDF (.pdf) OR JSON (.json)</label>
           <input type="file" id="admFileUpload" accept="application/pdf,.json" class="inp" onchange="handleAdminFile(event)" />
-
           <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
             <div>
               <label class="lbl">Test Title</label>
@@ -458,9 +502,7 @@
               <input type="number" id="pdfTestPrice" class="inp" value="0" min="0" />
             </div>
           </div>
-
           <textarea id="pdfRawBox" rows="4" class="inp" placeholder="Q1... (A)... (B)... (C)... (D)... Ans: A"></textarea>
-
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn btn-purple" onclick="publishParsedCbtTest()">Publish CBT Test (<span id="draftQBadge">0</span> Qs)</button>
             <button type="button" class="btn btn-outline" onclick="reparseTextarea()">Parse Text</button>
@@ -470,64 +512,69 @@
 
       <div class="grid-2">
         <div class="card">
-          <h2>3. Update Logo, Banner, Online Class & UPI</h2>
+          <h2>3. Logo, Banner, Live Class & UPI Settings</h2>
           <label class="lbl">Banner Image URL (default: banner.png)</label>
-          <input type="text" id="admBannerUrl" class="inp" placeholder="banner.png or https://..." />
-
+          <input type="text" id="admBannerUrl" class="inp" />
           <label class="lbl">Logo Image URL (default: logo.png)</label>
-          <input type="text" id="admLogoUrl" class="inp" placeholder="logo.png or https://..." />
-
+          <input type="text" id="admLogoUrl" class="inp" />
           <label class="lbl">Banner Tagline</label>
           <input type="text" id="admBannerSub" class="inp" />
-
-          <label class="lbl">Online Class Title</label>
+          <label class="lbl">Telegram Channel URL</label>
+          <input type="text" id="admTgUrl" class="inp" />
+          <label class="lbl">Live Class Title</label>
           <input type="text" id="admClassTitle" class="inp" />
-
-          <label class="lbl">Online Class Schedule / Topic</label>
+          <label class="lbl">Live Class Schedule / Topic</label>
           <input type="text" id="admClassSchedule" class="inp" />
-
-          <label class="lbl">Online Class URL (YouTube / Meet / Zoom / Stream)</label>
+          <label class="lbl">Live Class URL (YouTube Live / Meet / Zoom)</label>
           <input type="text" id="admClassUrl" class="inp" />
-
           <label class="lbl">UPI ID</label>
           <input type="text" id="admUpiId" class="inp" />
-
           <label class="lbl">UPI QR Image URL (Optional)</label>
           <input type="text" id="admQrUrl" class="inp" placeholder="https://...qr.png" />
-
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-blue" onclick="saveSettings()">Save All Updates</button>
-            <button type="button" class="btn btn-outline" onclick="hideAdminPanel()">Hide Admin</button>
-          </div>
+          <button type="button" class="btn btn-blue" onclick="saveSettings()">Save All Changes</button>
         </div>
 
         <div class="card">
-          <h2>4. Backup / Restore & Manage (<span id="admFolderTag">GATE</span>)</h2>
+          <h2>4. Manage Items & Backup (<span id="admFolderTag">GATE</span>)</h2>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
             <button type="button" class="btn btn-gold" onclick="downloadBackupJson()">Download Backup</button>
             <label class="btn btn-outline" style="cursor:pointer;">
               Restore Backup <input type="file" accept=".json" style="display:none;" onchange="restoreBackupJson(event)" />
             </label>
           </div>
-          <div id="admItemsList" style="max-height:260px;overflow-y:auto;"></div>
+          <div id="admItemsList" style="max-height:300px;overflow-y:auto;"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ADMIN LOGIN MODAL (OPENS ONLY WHEN #admin IS ACCESSED) -->
-  <div class="modal" id="adminLoginModal">
+  <!-- LOGIN MODAL (STUDENT & ADMIN) -->
+  <div class="modal" id="authModal">
     <div class="modal-box">
-      <h2 style="margin-bottom:10px;color:var(--navy);">Admin Login</h2>
-      <label class="lbl">Admin ID (Email)</label>
-      <input type="email" id="admEmailInput" class="inp" placeholder="Admin ID" />
+      <h2 style="margin-bottom:10px;color:var(--navy);">Login — Electrical Shine Institute</h2>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="authTabStu" onclick="switchAuthRole('student')">Student</button>
+        <button type="button" class="auth-tab" id="authTabAdm" onclick="switchAuthRole('admin')">Admin</button>
+      </div>
 
-      <label class="lbl">Password</label>
-      <input type="password" id="admPassInput" class="inp" placeholder="Password" />
+      <div id="stuLoginForm">
+        <label class="lbl">Student Name</label>
+        <input type="text" id="stuNameInput" class="inp" placeholder="Apna naam likhein" />
+        <label class="lbl">Mobile Number</label>
+        <input type="tel" id="stuPhoneInput" class="inp" placeholder="10-digit mobile number" />
+        <button type="button" class="btn btn-green" style="width:100%;" onclick="loginStudent()">Continue as Student</button>
+      </div>
 
-      <div style="display:flex;justify-content:space-between;gap:8px;margin-top:8px;">
-        <button type="button" class="btn btn-outline" onclick="cancelAdminLogin()">Cancel</button>
-        <button type="button" class="btn btn-blue" onclick="verifyAdminLogin()">Login</button>
+      <div id="admLoginForm" class="hidden">
+        <label class="lbl">Admin ID (Email)</label>
+        <input type="email" id="admEmailInput" class="inp" placeholder="khinchisurendra22@gmail.com" />
+        <label class="lbl">Password</label>
+        <input type="password" id="admPassInput" class="inp" placeholder="Password" />
+        <button type="button" class="btn btn-blue" style="width:100%;" onclick="loginAdmin()">Admin Login</button>
+      </div>
+
+      <div style="text-align:right;margin-top:10px;">
+        <button type="button" class="btn btn-outline" onclick="closeLoginModal()">Close</button>
       </div>
     </div>
   </div>
@@ -538,14 +585,12 @@
       <h2 style="margin-bottom:8px;color:var(--navy);">UPI Payment</h2>
       <p id="payItemName" style="font-size:13.5px;font-weight:700;margin-bottom:4px;"></p>
       <p id="payAmountText" style="font-size:13px;color:var(--green);font-weight:800;margin-bottom:10px;"></p>
-
       <div class="qr-box">
         <div style="font-size:12px;font-weight:700;">UPI ID:</div>
         <div id="payUpiDisplay" style="font-size:14px;font-weight:800;color:var(--blue);margin:4px 0;"></div>
         <img id="payQrImg" src="" alt="UPI QR Scanner" style="display:none;" />
         <a id="payIntentLink" href="#" class="btn btn-gold" style="margin-top:8px;">Pay via UPI</a>
       </div>
-
       <div style="display:flex;justify-content:space-between;gap:8px;margin-top:14px;">
         <button type="button" class="btn btn-outline" onclick="closePayModal()">Close</button>
         <button type="button" class="btn btn-green" onclick="confirmPaidAccess()">Paid — Open</button>
@@ -559,7 +604,8 @@
         'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
 
-    const DB_KEY = 'esi_coaching_portal_v3';
+    const DB_KEY = 'esi_unified_portal_v1';
+    const USER_KEY = 'esi_unified_user_v1';
     const ADMIN_ID = 'khinchisurendra22@gmail.com';
     const ADMIN_PASS = 'lala@22';
     const FOLDERS = ['GATE', 'ESE', 'NLC', 'PSUS', 'AE', 'JE', 'RRB JE CBT2', 'SSC JE CBT2'];
@@ -592,12 +638,8 @@
       const obj = {};
       FOLDERS.forEach((f, idx) => {
         obj[f] = {
-          courses: [
-            { id: `${f}-c1`, title: `${f} Complete Electrical Course`, url: '#class', price: 0 }
-          ],
-          tests: [
-            { id: `${f}-t1`, title: `${f} Full CBT Mock 01`, mins: 120, price: idx > 3 ? 0 : 99, questions: SAMPLE_TEST_QS }
-          ]
+          courses: [{ id: `${f}-c1`, title: `${f} Complete Electrical Course`, url: '#class', price: 0 }],
+          tests: [{ id: `${f}-t1`, title: `${f} Full CBT Mock 01`, mins: 120, price: idx > 3 ? 0 : 99, questions: SAMPLE_TEST_QS }]
         };
       });
       return obj;
@@ -608,10 +650,11 @@
       bannerUrl: 'banner.png',
       logoUrl: 'logo.png',
       bannerSubtitle: 'GATE • ESE • NLC • PSUS • AE • JE • RRB JE CBT2 • SSC JE CBT2',
+      telegramUrl: 'https://t.me/electricalshineinstitute',
       upiId: 'sknitukhinchi@ibl',
       qrUrl: '',
       onlineClass: {
-        title: 'Electrical Shine Institute — Online Class',
+        title: 'Electrical Shine Institute — Live Class',
         schedule: 'Live & Recorded Concept Session',
         url: 'https://youtube.com/@electricalshineinstitue'
       },
@@ -619,58 +662,17 @@
     };
 
     let appData = structuredClone(DEFAULT_DATA);
-    let adminAuthenticated = false;
+    let currentUser = null; // { role: 'student' | 'admin', name: string, phone?: string }
     let pendingItem = null;
     let draftParsedQuestions = [];
+    let activeStream = null;
 
-    let activeExam = null;
-    let cbtIdx = 0;
-    let cbtAns = {};
-    let cbtSubmitted = false;
-    let cbtSecs = 7200;
-    let cbtTimer = null;
+    let activeExam = null, cbtIdx = 0, cbtAns = {}, cbtSubmitted = false, cbtSecs = 7200, cbtTimer = null;
 
     function populateFolderSelects() {
       const opts = FOLDERS.map(f => `<option value="${f}">${f}</option>`).join('');
       document.getElementById('admFolder').innerHTML = opts;
       document.getElementById('pdfTargetFolder').innerHTML = opts;
-    }
-
-    function handleHashAdmin() {
-      if (window.location.hash === '#admin') {
-        if (adminAuthenticated) {
-          document.getElementById('tabAdmin').classList.remove('hidden');
-          switchTab('admin');
-        } else {
-          document.getElementById('adminLoginModal').classList.add('open');
-        }
-      }
-    }
-
-    function cancelAdminLogin() {
-      document.getElementById('adminLoginModal').classList.remove('open');
-      document.getElementById('admEmailInput').value = '';
-      document.getElementById('admPassInput').value = '';
-      if (window.location.hash === '#admin') {
-        history.replaceState(null, '', window.location.pathname + window.location.search);
-      }
-      switchTab('study');
-    }
-
-    function verifyAdminLogin() {
-      const email = document.getElementById('admEmailInput').value.trim().toLowerCase();
-      const pass = document.getElementById('admPassInput').value;
-      if (email === ADMIN_ID.toLowerCase() && pass === ADMIN_PASS) {
-        adminAuthenticated = true;
-        document.getElementById('adminLoginModal').classList.remove('open');
-        document.getElementById('admEmailInput').value = '';
-        document.getElementById('admPassInput').value = '';
-        document.getElementById('tabAdmin').classList.remove('hidden');
-        switchTab('admin');
-        toast('Admin Panel Unlocked');
-      } else {
-        alert('Invalid Admin ID or Password');
-      }
     }
 
     function loadApp() {
@@ -687,54 +689,192 @@
             if (!Array.isArray(appData.folders[f].tests)) appData.folders[f].tests = fresh[f].tests;
           });
         }
+        const savedUser = localStorage.getItem(USER_KEY);
+        if (savedUser) currentUser = JSON.parse(savedUser);
       } catch (e) {}
 
+      syncAuthUI();
       renderAll();
-      if (window.location.hash === '#admin') {
-        handleHashAdmin();
-      } else {
-        switchTab('study');
+      initWhiteboard();
+
+      if (window.location.hash === '#admin' && (!currentUser || currentUser.role !== 'admin')) {
+        openLoginModal('admin');
       }
     }
 
-    window.addEventListener('hashchange', handleHashAdmin);
-
-    function saveApp() {
-      localStorage.setItem(DB_KEY, JSON.stringify(appData));
-    }
+    function saveApp() { localStorage.setItem(DB_KEY, JSON.stringify(appData)); }
 
     function toast(msg) {
       const el = document.getElementById('toastMsg');
       el.textContent = msg;
       el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 2500);
+      setTimeout(() => el.classList.remove('show'), 2600);
     }
 
-    function hideAdminPanel() {
-      adminAuthenticated = false;
-      if (window.location.hash === '#admin') {
-        history.replaceState(null, '', window.location.pathname + window.location.search);
+    /* AUTH SYSTEM */
+    function openLoginModal(defaultRole = 'student') {
+      if (currentUser) {
+        if (confirm('Logout karna chahte hain?')) {
+          stopTeacherStream();
+          currentUser = null;
+          localStorage.removeItem(USER_KEY);
+          syncAuthUI();
+          switchTab('study');
+          toast('Logged out');
+        }
+        return;
       }
-      document.getElementById('tabAdmin').classList.add('hidden');
-      switchTab('study');
+      switchAuthRole(defaultRole);
+      document.getElementById('authModal').classList.add('open');
+    }
+
+    function closeLoginModal() {
+      document.getElementById('authModal').classList.remove('open');
+    }
+
+    function switchAuthRole(role) {
+      const isAdm = role === 'admin';
+      document.getElementById('authTabStu').classList.toggle('active', !isAdm);
+      document.getElementById('authTabAdm').classList.toggle('active', isAdm);
+      document.getElementById('stuLoginForm').classList.toggle('hidden', isAdm);
+      document.getElementById('admLoginForm').classList.toggle('hidden', !isAdm);
+    }
+
+    function loginStudent() {
+      const name = document.getElementById('stuNameInput').value.trim();
+      const phone = document.getElementById('stuPhoneInput').value.trim();
+      if (!name || phone.length < 10) return alert('Sahi naam aur 10-digit mobile number likhein');
+      currentUser = { role: 'student', name, phone };
+      localStorage.setItem(USER_KEY, JSON.stringify(currentUser));
+      closeLoginModal();
+      syncAuthUI();
+      toast(`Welcome, ${name}!`);
+    }
+
+    function loginAdmin() {
+      const email = document.getElementById('admEmailInput').value.trim().toLowerCase();
+      const pass = document.getElementById('admPassInput').value;
+      if (email === ADMIN_ID.toLowerCase() && pass === ADMIN_PASS) {
+        currentUser = { role: 'admin', name: 'Admin (Surendra Sir)' };
+        localStorage.setItem(USER_KEY, JSON.stringify(currentUser));
+        document.getElementById('admEmailInput').value = '';
+        document.getElementById('admPassInput').value = '';
+        closeLoginModal();
+        syncAuthUI();
+        switchTab('admin');
+        toast('Admin Panel Unlocked');
+      } else {
+        alert('Invalid Admin ID or Password');
+      }
+    }
+
+    function syncAuthUI() {
+      const isAdmin = currentUser && currentUser.role === 'admin';
+      document.getElementById('tabAdmin').classList.toggle('hidden', !isAdmin);
+      document.getElementById('tabStudio').classList.toggle('hidden', !isAdmin);
+      const badge = document.getElementById('userBadge');
+      const btn = document.getElementById('btnAuthAction');
+      if (currentUser) {
+        badge.textContent = isAdmin ? 'Admin' : currentUser.name;
+        badge.classList.remove('hidden');
+        btn.textContent = 'Logout';
+      } else {
+        badge.classList.add('hidden');
+        btn.textContent = 'Login';
+      }
     }
 
     function switchTab(tab) {
+      const isAdmin = currentUser && currentUser.role === 'admin';
+      if ((tab === 'admin' || tab === 'studio') && !isAdmin) {
+        openLoginModal('admin');
+        return;
+      }
       document.getElementById('viewStudy').classList.toggle('hidden', tab !== 'study');
       document.getElementById('viewClass').classList.toggle('hidden', tab !== 'class');
+      document.getElementById('viewStudio').classList.toggle('hidden', tab !== 'studio');
       document.getElementById('viewExam').classList.toggle('hidden', tab !== 'exam');
-      document.getElementById('viewAdmin').classList.toggle('hidden', tab !== 'admin' || !adminAuthenticated);
+      document.getElementById('viewAdmin').classList.toggle('hidden', tab !== 'admin');
 
       document.getElementById('tabStudy').classList.toggle('active', tab === 'study');
       document.getElementById('tabClass').classList.toggle('active', tab === 'class');
+      document.getElementById('tabStudio').classList.toggle('active', tab === 'studio');
       document.getElementById('tabAdmin').classList.toggle('active', tab === 'admin');
     }
 
-    function selectFolder(f) {
-      appData.activeFolder = f;
-      saveApp();
-      renderAll();
+    /* TEACHER STUDIO: CAMERA / SCREEN / WHITEBOARD */
+    async function startTeacherCam() {
+      try {
+        stopTeacherStream();
+        activeStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+        document.getElementById('teacherVideo').srcObject = activeStream;
+        toast('Camera & Mic ON');
+      } catch (e) {
+        alert('Camera/Mic permission allow karein (HTTPS zaroori hai)');
+      }
     }
+
+    async function startTeacherScreen() {
+      try {
+        stopTeacherStream();
+        activeStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
+        document.getElementById('teacherVideo').srcObject = activeStream;
+        toast('Screen Share ON');
+      } catch (e) {
+        alert('Screen Share cancel ya browser unsupported hai');
+      }
+    }
+
+    function stopTeacherStream() {
+      if (activeStream) {
+        activeStream.getTracks().forEach(t => t.stop());
+        activeStream = null;
+      }
+      const v = document.getElementById('teacherVideo');
+      if (v) v.srcObject = null;
+    }
+
+    let bCtx, drawing = false, boardMode = 'pen';
+    function initWhiteboard() {
+      const c = document.getElementById('whiteboard');
+      if (!c) return;
+      c.width = 640; c.height = 360;
+      bCtx = c.getContext('2d');
+      bCtx.fillStyle = '#ffffff';
+      bCtx.fillRect(0, 0, c.width, c.height);
+
+      const getPos = (e) => {
+        const rect = c.getBoundingClientRect();
+        const pt = e.touches ? e.touches[0] : e;
+        return {
+          x: (pt.clientX - rect.left) * (c.width / rect.width),
+          y: (pt.clientY - rect.top) * (c.height / rect.height)
+        };
+      };
+      const start = (e) => { drawing = true; const p = getPos(e); bCtx.beginPath(); bCtx.moveTo(p.x, p.y); e.preventDefault(); };
+      const move = (e) => {
+        if (!drawing) return;
+        const p = getPos(e);
+        bCtx.lineWidth = boardMode === 'eraser' ? 18 : Number(document.getElementById('penSize').value);
+        bCtx.lineCap = 'round';
+        bCtx.strokeStyle = boardMode === 'eraser' ? '#ffffff' : document.getElementById('penColor').value;
+        bCtx.lineTo(p.x, p.y);
+        bCtx.stroke();
+        e.preventDefault();
+      };
+      const end = () => { drawing = false; };
+      c.addEventListener('mousedown', start); c.addEventListener('mousemove', move); window.addEventListener('mouseup', end);
+      c.addEventListener('touchstart', start, { passive: false }); c.addEventListener('touchmove', move, { passive: false }); c.addEventListener('touchend', end);
+    }
+    function setBoardMode(m) { boardMode = m; }
+    function clearBoard() {
+      const c = document.getElementById('whiteboard');
+      bCtx.fillStyle = '#ffffff';
+      bCtx.fillRect(0, 0, c.width, c.height);
+    }
+
+    /* FOLDERS & ITEMS */
+    function selectFolder(f) { appData.activeFolder = f; saveApp(); renderAll(); }
 
     function triggerItem(item) {
       if (!item.price || Number(item.price) <= 0) {
@@ -745,177 +885,109 @@
       document.getElementById('payItemName').textContent = item.title;
       document.getElementById('payAmountText').textContent = 'Amount: ₹' + item.price;
       document.getElementById('payUpiDisplay').textContent = appData.upiId;
-
       const qrImg = document.getElementById('payQrImg');
-      if (appData.qrUrl) {
-        qrImg.src = appData.qrUrl;
-        qrImg.style.display = 'block';
-      } else {
-        qrImg.style.display = 'none';
-      }
-
+      if (appData.qrUrl) { qrImg.src = appData.qrUrl; qrImg.style.display = 'block'; } else { qrImg.style.display = 'none'; }
       document.getElementById('payIntentLink').href =
         `upi://pay?pa=${encodeURIComponent(appData.upiId)}&pn=${encodeURIComponent('Electrical Shine Institute')}&am=${encodeURIComponent(item.price)}&cu=INR`;
       document.getElementById('upiModal').classList.add('open');
     }
 
-    function closePayModal() {
-      document.getElementById('upiModal').classList.remove('open');
-      pendingItem = null;
-    }
-
-    function confirmPaidAccess() {
-      const it = pendingItem;
-      closePayModal();
-      if (it) launchItemDirectly(it);
-    }
+    function closePayModal() { document.getElementById('upiModal').classList.remove('open'); pendingItem = null; }
+    function confirmPaidAccess() { const it = pendingItem; closePayModal(); if (it) launchItemDirectly(it); }
 
     function launchItemDirectly(item) {
-      if (Array.isArray(item.questions) && item.questions.length > 0) {
-        startCbtExam(item);
-      } else if (item.url === '#class') {
-        switchTab('class');
-      } else if (item.url && item.url.startsWith('http')) {
-        window.open(item.url, '_blank', 'noopener');
-      } else {
-        switchTab('class');
-      }
+      if (Array.isArray(item.questions) && item.questions.length > 0) startCbtExam(item);
+      else if (item.url === '#class') switchTab('class');
+      else if (item.url && item.url.startsWith('http')) window.open(item.url, '_blank', 'noopener');
+      else switchTab('class');
     }
 
+    /* CBT ENGINE */
     function startCbtExam(testObj) {
-      activeExam = testObj;
-      cbtIdx = 0;
-      cbtAns = {};
-      cbtSubmitted = false;
+      activeExam = testObj; cbtIdx = 0; cbtAns = {}; cbtSubmitted = false;
       document.getElementById('btnSubmitCbt').disabled = false;
       document.getElementById('cbtResultBox').classList.add('hidden');
       document.getElementById('cbtTitle').textContent = testObj.title;
-
       cbtSecs = (Number(testObj.mins) || 120) * 60;
       clearInterval(cbtTimer);
       updateCbtClock();
       cbtTimer = setInterval(() => {
         cbtSecs = Math.max(0, cbtSecs - 1);
         updateCbtClock();
-        if (cbtSecs === 0) {
-          clearInterval(cbtTimer);
-          submitCbtExam();
-        }
+        if (cbtSecs === 0) { clearInterval(cbtTimer); submitCbtExam(); }
       }, 1000);
-
       switchTab('exam');
       renderCbtScreen();
     }
-
-    function exitCbtExam() {
-      clearInterval(cbtTimer);
-      activeExam = null;
-      switchTab('study');
-    }
-
+    function exitCbtExam() { clearInterval(cbtTimer); activeExam = null; switchTab('study'); }
     function updateCbtClock() {
       const m = String(Math.floor(cbtSecs / 60)).padStart(2, '0');
       const s = String(cbtSecs % 60).padStart(2, '0');
       document.getElementById('cbtClock').textContent = `${m}:${s}`;
     }
-
     function renderCbtScreen() {
       if (!activeExam) return;
-      const qs = activeExam.questions;
-      const q = qs[cbtIdx];
+      const qs = activeExam.questions, q = qs[cbtIdx], picked = cbtAns[cbtIdx];
       document.getElementById('cbtStepLabel').textContent = `Question ${cbtIdx + 1} of ${qs.length}`;
-      const picked = cbtAns[cbtIdx];
-
       const optsHtml = q.opts.map((o, i) => {
         let cls = 'opt-btn';
         if (!cbtSubmitted && picked === i) cls += ' selected';
-        if (cbtSubmitted) {
-          if (i === q.ans) cls += ' correct-ans';
-          else if (picked === i && i !== q.ans) cls += ' wrong-ans';
-        }
+        if (cbtSubmitted) { if (i === q.ans) cls += ' correct-ans'; else if (picked === i && i !== q.ans) cls += ' wrong-ans'; }
         return `<button type="button" class="${cls}" ${cbtSubmitted ? 'disabled' : ''} onclick="pickCbtOpt(${i})">${String.fromCharCode(65 + i)}. ${o}</button>`;
       }).join('');
-
-      const expHtml = cbtSubmitted
-        ? `<div style="margin-top:8px;padding:9px;border-radius:8px;background:#fef3c7;color:#78350f;font-size:12px;"><strong>Explanation:</strong> ${q.exp || ''}</div>`
-        : '';
-
-      document.getElementById('cbtQuestionBox').innerHTML = `
-        <div style="font-size:11.5px;font-weight:800;color:var(--blue);margin-bottom:5px;">${q.sec || 'General'}</div>
-        <div style="font-size:14px;font-weight:700;margin-bottom:10px;">Q${cbtIdx + 1}. ${q.q}</div>
-        ${optsHtml}
-        ${expHtml}
-      `;
-
-      document.getElementById('cbtPalette').innerHTML = qs.map((_, i) => `
-        <button type="button" class="p-btn ${cbtAns[i] !== undefined ? 'done' : ''} ${i === cbtIdx ? 'cur' : ''}" onclick="cbtIdx=${i};renderCbtScreen()">${i + 1}</button>
-      `).join('');
+      const expHtml = cbtSubmitted ? `<div style="margin-top:8px;padding:9px;border-radius:8px;background:#fef3c7;color:#78350f;font-size:12px;"><strong>Explanation:</strong> ${q.exp || ''}</div>` : '';
+      document.getElementById('cbtQuestionBox').innerHTML = `<div style="font-size:11.5px;font-weight:800;color:var(--blue);margin-bottom:5px;">${q.sec || 'General'}</div><div style="font-size:14px;font-weight:700;margin-bottom:10px;">Q${cbtIdx + 1}. ${q.q}</div>${optsHtml}${expHtml}`;
+      document.getElementById('cbtPalette').innerHTML = qs.map((_, i) => `<button type="button" class="p-btn ${cbtAns[i] !== undefined ? 'done' : ''} ${i === cbtIdx ? 'cur' : ''}" onclick="cbtIdx=${i};renderCbtScreen()">${i + 1}</button>`).join('');
     }
-
-    function pickCbtOpt(i) {
-      if (cbtSubmitted) return;
-      cbtAns[cbtIdx] = i;
-      renderCbtScreen();
-    }
-
-    function stepCbt(delta) {
-      if (!activeExam) return;
-      cbtIdx = Math.min(activeExam.questions.length - 1, Math.max(0, cbtIdx + delta));
-      renderCbtScreen();
-    }
-
+    function pickCbtOpt(i) { if (!cbtSubmitted) { cbtAns[cbtIdx] = i; renderCbtScreen(); } }
+    function stepCbt(d) { if (activeExam) { cbtIdx = Math.min(activeExam.questions.length - 1, Math.max(0, cbtIdx + d)); renderCbtScreen(); } }
     function submitCbtExam() {
       if (!activeExam) return;
-      clearInterval(cbtTimer);
-      cbtSubmitted = true;
-      document.getElementById('btnSubmitCbt').disabled = true;
-
+      clearInterval(cbtTimer); cbtSubmitted = true; document.getElementById('btnSubmitCbt').disabled = true;
       let right = 0, wrong = 0, skip = 0;
-      activeExam.questions.forEach((q, i) => {
-        if (cbtAns[i] === undefined) skip++;
-        else if (cbtAns[i] === q.ans) right++;
-        else wrong++;
-      });
-
+      activeExam.questions.forEach((q, i) => { if (cbtAns[i] === undefined) skip++; else if (cbtAns[i] === q.ans) right++; else wrong++; });
       const score = (right * 1) - (wrong * (1 / 3));
       const box = document.getElementById('cbtResultBox');
       box.classList.remove('hidden');
-      box.innerHTML = `
-        <h3 style="color:var(--navy);margin-bottom:5px;">Scorecard</h3>
-        <p style="font-size:13.5px;font-weight:700;">
-          Net Score: <span style="color:var(--blue);">${score.toFixed(2)}</span> &nbsp;|&nbsp;
-          Correct: <span style="color:var(--green);">${right}</span> &nbsp;|&nbsp;
-          Wrong: <span style="color:var(--red);">${wrong}</span> &nbsp;|&nbsp;
-          Skipped: ${skip}
-        </p>
-      `;
+      box.innerHTML = `<h3 style="color:var(--navy);margin-bottom:5px;">Scorecard</h3><p style="font-size:13.5px;font-weight:700;">Net Score: <span style="color:var(--blue);">${score.toFixed(2)}</span> | Correct: <span style="color:var(--green);">${right}</span> | Wrong: <span style="color:var(--red);">${wrong}</span> | Skipped: ${skip}</p>`;
       renderCbtScreen();
     }
 
+    /* ADMIN CRUD */
     function addSimpleItem() {
       const f = document.getElementById('admFolder').value;
       const type = document.getElementById('admType').value;
       const title = document.getElementById('admTitle').value.trim();
       const url = document.getElementById('admUrl').value.trim() || '#class';
       const price = Math.max(0, Number(document.getElementById('admPrice').value) || 0);
-
       if (!title) return alert('Title likhein');
       appData.folders[f][type].push({ id: Date.now().toString(), title, url, price });
       document.getElementById('admTitle').value = '';
       document.getElementById('admUrl').value = '';
       appData.activeFolder = f;
-      saveApp();
-      renderAll();
-      toast('Saved');
+      saveApp(); renderAll(); toast('Item Added');
+    }
+
+    function editPrice(folderName, type, id) {
+      const list = appData.folders[folderName][type];
+      const item = list.find(x => x.id === id);
+      if (!item) return;
+      const next = prompt(`Naya price (₹) daalein for "${item.title}":`, String(item.price || 0));
+      if (next === null) return;
+      item.price = Math.max(0, Number(next) || 0);
+      saveApp(); renderAll(); toast('Price Updated');
+    }
+
+    function deleteItem(folderName, type, id) {
+      appData.folders[folderName][type] = appData.folders[folderName][type].filter(x => x.id !== id);
+      saveApp(); renderAll(); toast('Deleted');
     }
 
     async function handleAdminFile(ev) {
       const file = ev.target.files && ev.target.files[0];
       if (!file) return;
-
       if (file.name.toLowerCase().endsWith('.json')) {
-        const txt = await file.text();
-        const arr = JSON.parse(txt);
+        const arr = JSON.parse(await file.text());
         if (Array.isArray(arr)) {
           draftParsedQuestions = arr;
           document.getElementById('draftQBadge').textContent = String(arr.length);
@@ -924,15 +996,12 @@
         }
         return;
       }
-
       if (window.pdfjsLib) {
         toast('Parsing PDF...');
-        const buf = await file.arrayBuffer();
-        const doc = await pdfjsLib.getDocument({ data: buf }).promise;
+        const doc = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
         let full = '';
         for (let p = 1; p <= doc.numPages; p++) {
-          const page = await doc.getPage(p);
-          const content = await page.getTextContent();
+          const content = await (await doc.getPage(p)).getTextContent();
           full += '\n' + content.items.map(it => it.str).join(' ');
         }
         document.getElementById('pdfRawBox').value = full.trim();
@@ -946,24 +1015,15 @@
       if (raw.startsWith('[')) {
         try {
           const arr = JSON.parse(raw);
-          if (Array.isArray(arr)) {
-            draftParsedQuestions = arr;
-            document.getElementById('draftQBadge').textContent = String(arr.length);
-            toast(`${arr.length} Qs ready`);
-            return;
-          }
+          if (Array.isArray(arr)) { draftParsedQuestions = arr; document.getElementById('draftQBadge').textContent = String(arr.length); toast(`${arr.length} Qs ready`); return; }
         } catch (e) {}
       }
-
       const chunks = raw.split(/(?=(?:^|\n)\s*(?:Q\s*\d+[\).\s:]|\d+[\).\s]+))/i).map(c => c.trim()).filter(Boolean);
       const list = [];
       for (const blk of chunks) {
         const ansM = blk.match(/(?:Ans|Answer|Correct)\s*[:\-]?\s*\(?([A-Da-d1-4])\)?/i);
         let ans = 0;
-        if (ansM) {
-          const v = ansM[1].toUpperCase();
-          ans = (v === 'B' || v === '2') ? 1 : (v === 'C' || v === '3') ? 2 : (v === 'D' || v === '4') ? 3 : 0;
-        }
+        if (ansM) { const v = ansM[1].toUpperCase(); ans = (v === 'B' || v === '2') ? 1 : (v === 'C' || v === '3') ? 2 : (v === 'D' || v === '4') ? 3 : 0; }
         const optM = [...blk.matchAll(/(?:^|\s|\()(?:\(?([A-Da-d])[\)\.]\s+)([\s\S]*?)(?=(?:\s+\(?[A-Da-d][\)\.]\s+)|(?:\n?\s*(?:Ans|Answer|Correct)\b)|$)/g)];
         if (optM.length >= 2) {
           const q = blk.slice(0, optM[0].index).replace(/^(?:Q\s*\d+[\).\s:]*|\d+[\).\s]+)/i, '').replace(/\s+/g, ' ').trim();
@@ -977,57 +1037,36 @@
     }
 
     function publishParsedCbtTest() {
-      if (!draftParsedQuestions.length) return alert('Parse questions first');
+      if (!draftParsedQuestions.length) return alert('Pehle PDF/JSON parse karein');
       const f = document.getElementById('pdfTargetFolder').value;
       const title = document.getElementById('pdfTestTitle').value.trim() || `${f} CBT Mock Test`;
       const mins = Math.max(1, Number(document.getElementById('pdfTestMins').value) || 120);
       const price = Math.max(0, Number(document.getElementById('pdfTestPrice').value) || 0);
-
-      appData.folders[f].tests.push({
-        id: 'cbt-' + Date.now(),
-        title,
-        mins,
-        price,
-        questions: draftParsedQuestions
-      });
-
+      appData.folders[f].tests.push({ id: 'cbt-' + Date.now(), title, mins, price, questions: draftParsedQuestions });
       draftParsedQuestions = [];
       document.getElementById('draftQBadge').textContent = '0';
       document.getElementById('pdfRawBox').value = '';
       appData.activeFolder = f;
-      saveApp();
-      renderAll();
-      toast('Published');
-    }
-
-    function deleteItem(folderName, type, id) {
-      appData.folders[folderName][type] = appData.folders[folderName][type].filter(x => x.id !== id);
-      saveApp();
-      renderAll();
-      toast('Deleted');
+      saveApp(); renderAll(); toast('CBT Test Published');
     }
 
     function saveSettings() {
       appData.bannerUrl = document.getElementById('admBannerUrl').value.trim() || 'banner.png';
       appData.logoUrl = document.getElementById('admLogoUrl').value.trim() || 'logo.png';
       appData.bannerSubtitle = document.getElementById('admBannerSub').value.trim() || DEFAULT_DATA.bannerSubtitle;
-      appData.onlineClass.title = document.getElementById('admClassTitle').value.trim() || 'Electrical Shine Institute — Online Class';
+      appData.telegramUrl = document.getElementById('admTgUrl').value.trim() || 'https://t.me/electricalshineinstitute';
+      appData.onlineClass.title = document.getElementById('admClassTitle').value.trim() || 'Electrical Shine Institute — Live Class';
       appData.onlineClass.schedule = document.getElementById('admClassSchedule').value.trim();
       appData.onlineClass.url = document.getElementById('admClassUrl').value.trim();
       appData.upiId = document.getElementById('admUpiId').value.trim() || 'sknitukhinchi@ibl';
       appData.qrUrl = document.getElementById('admQrUrl').value.trim();
-      saveApp();
-      renderAll();
-      toast('Saved');
+      saveApp(); renderAll(); toast('All Settings Saved');
     }
 
     function downloadBackupJson() {
       const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'electrical_shine_backup.json';
-      a.click();
+      const a = document.createElement('a'); a.href = url; a.download = 'electrical_shine_backup.json'; a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
@@ -1035,12 +1074,7 @@
       const file = ev.target.files && ev.target.files[0];
       if (!file) return;
       const parsed = JSON.parse(await file.text());
-      if (parsed && parsed.folders) {
-        appData = Object.assign(structuredClone(DEFAULT_DATA), parsed);
-        saveApp();
-        renderAll();
-        toast('Restored');
-      }
+      if (parsed && parsed.folders) { appData = Object.assign(structuredClone(DEFAULT_DATA), parsed); saveApp(); renderAll(); toast('Backup Restored'); }
     }
 
     function getEmbedUrl(url) {
@@ -1054,26 +1088,19 @@
 
     function renderAll() {
       const f = appData.activeFolder;
-
-      // Banner & Logo
       const bImg = document.getElementById('bannerImg');
-      if (appData.bannerUrl) {
-        bImg.src = appData.bannerUrl;
-        bImg.style.display = 'block';
-      } else {
-        bImg.style.display = 'none';
-      }
+      if (appData.bannerUrl) { bImg.src = appData.bannerUrl; bImg.style.display = 'block'; } else { bImg.style.display = 'none'; }
       document.getElementById('bannerSub').textContent = appData.bannerSubtitle;
+      document.getElementById('bannerTgBtn').href = appData.telegramUrl;
 
       if (appData.logoUrl) {
         document.getElementById('bannerLogoBox').innerHTML = `<img src="${appData.logoUrl}" alt="Logo" onerror="this.parentElement.textContent='ESI'" />`;
-        document.getElementById('hdrLogoBox').innerHTML = `<img src="${appData.logoUrl}" alt="Logo" style="width:100%;height:100%;object-fit:cover;border-radius:10px;" onerror="this.parentElement.textContent='ESI'" />`;
+        document.getElementById('hdrLogoBox').innerHTML = `<img src="${appData.logoUrl}" alt="Logo" onerror="this.parentElement.textContent='ESI'" />`;
       } else {
         document.getElementById('bannerLogoBox').textContent = 'ESI';
         document.getElementById('hdrLogoBox').textContent = 'ESI';
       }
 
-      // Folders Bar
       document.getElementById('folderBar').innerHTML = FOLDERS.map(code => `
         <div class="folder-card ${code === f ? 'active' : ''}" onclick="selectFolder('${code}')">
           ${code}
@@ -1086,10 +1113,7 @@
 
       const fillBox = (arr, elId, isTest) => {
         const el = document.getElementById(elId);
-        if (!arr.length) {
-          el.innerHTML = '<p style="font-size:12.5px;color:var(--muted);">No items yet.</p>';
-          return;
-        }
+        if (!arr.length) { el.innerHTML = '<p style="font-size:12.5px;color:var(--muted);">No items yet.</p>'; return; }
         el.innerHTML = arr.map(it => {
           const isCbt = isTest && Array.isArray(it.questions) && it.questions.length > 0;
           const badge = isCbt ? ` • ${it.questions.length} Qs (${it.mins || 120}m)` : '';
@@ -1106,26 +1130,24 @@
           `;
         }).join('');
       };
-
       fillBox(appData.folders[f].courses, 'coursesList', false);
       fillBox(appData.folders[f].tests, 'testsList', true);
 
-      // Online Class Tab
       document.getElementById('classTitle').textContent = appData.onlineClass.title;
       document.getElementById('classSchedule').textContent = appData.onlineClass.schedule;
       document.getElementById('classJoinBtn').href = appData.onlineClass.url || '#';
       const emb = getEmbedUrl(appData.onlineClass.url);
       document.getElementById('classEmbedWrap').innerHTML = emb
         ? `<iframe width="100%" height="360" style="border:0;border-radius:10px;" src="${emb}" allowfullscreen></iframe>`
-        : '<p style="font-size:12.5px;color:#cbd5e1;">Click "Open Class Stream / Room" below to join the session.</p>';
+        : '<p style="font-size:12.5px;color:#cbd5e1;">Click "Open Live Stream / Meeting" below to join the class.</p>';
 
-      // Admin Sync
       document.getElementById('admFolder').value = f;
       document.getElementById('pdfTargetFolder').value = f;
       document.getElementById('admFolderTag').textContent = f;
       document.getElementById('admBannerUrl').value = appData.bannerUrl;
       document.getElementById('admLogoUrl').value = appData.logoUrl;
       document.getElementById('admBannerSub').value = appData.bannerSubtitle;
+      document.getElementById('admTgUrl').value = appData.telegramUrl;
       document.getElementById('admClassTitle').value = appData.onlineClass.title;
       document.getElementById('admClassSchedule').value = appData.onlineClass.schedule;
       document.getElementById('admClassUrl').value = appData.onlineClass.url;
@@ -1143,7 +1165,10 @@
                 <div class="item-title">[${x._lbl}] ${x.title}</div>
                 <div class="item-sub">₹${x.price}</div>
               </div>
-              <button type="button" class="btn btn-red" onclick="deleteItem('${f}', '${x._t}', '${x.id}')">Delete</button>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn btn-gold" onclick="editPrice('${f}', '${x._t}', '${x.id}')">Price</button>
+                <button type="button" class="btn btn-red" onclick="deleteItem('${f}', '${x._t}', '${x.id}')">Delete</button>
+              </div>
             </div>
           `).join('')
         : '<p style="font-size:12px;color:var(--muted);">Empty</p>';
